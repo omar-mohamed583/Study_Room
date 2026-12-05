@@ -212,7 +212,7 @@ function SessionRow({ session }: { session: StudySession }) {
           {session?.startedAt && formatDateTime(session?.startedAt)}
         </td>
         <td className="px-4 py-3 font-medium whitespace-nowrap">
-          {formatDuration(session?.duration, { showSeconds: true })}
+          {formatDuration(Number(session?.duration ?? 0), { showSeconds: true })}
         </td>
         <td className="px-4 py-3 whitespace-nowrap text-(--text-secondary)">
           <span
@@ -223,8 +223,8 @@ function SessionRow({ session }: { session: StudySession }) {
             }
           >
             {formatEndTime(
-              new Date(session?.startedAt).getTime(),
-              new Date(session?.endedAt).getTime(),
+              session.startedAt ?? Number.NaN,
+              session.endedAt ?? Number.NaN,
             )}
           </span>
         </td>
@@ -243,8 +243,8 @@ function getSessionEvent(session: StudySession) {
   const relationName = relation?.[1]?.name ?? relation?.[1]?.title;
 
   return {
-    name: session.eventName || relationName || null,
-    type: session.eventType || relation?.[0] || null,
+    name: relationName || null,
+    type: relation?.[0] || null,
   };
 }
 

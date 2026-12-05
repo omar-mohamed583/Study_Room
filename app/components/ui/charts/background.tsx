@@ -7,7 +7,7 @@ import {
   type PatternPresetId,
   type PatternPresetOptions,
   renderPatternPreset,
-} from "./pattern-preset";
+} from "../../charts/pattern-preset";
 
 export type BackgroundPatternPreset = PatternPresetId;
 

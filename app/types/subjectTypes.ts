@@ -1,5 +1,5 @@
 import type { Exam } from "./examType";
-import type { StudySession } from "./studySessionType";
+import type { StudySession } from "./studySessions";
 import type { Task } from "./taskType";
 
 export type Subject = {

@@ -1,6 +1,6 @@
 import type { CalendarType } from "~/components/ui/calendar/calendarTypes";
 import type { Subject } from "./subjectTypes";
-import type { StudySession } from "./studySessionType";
+import type { StudySession } from "./studySessions";
 
 export interface Task {
   title: string;

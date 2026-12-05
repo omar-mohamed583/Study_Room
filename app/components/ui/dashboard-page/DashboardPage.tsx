@@ -7,9 +7,28 @@ import SideRays from "~/components/SideRays";
 import AreaChartComp from "~/components/ui/global/AreaChart";
 import StatsChart from "~/components/ui/global/StatsChart";
 import CreateTaskForm from "~/components/ui/dashboard-page/CreateEventForm";
-import TasksBoard from "~/components/ui/dashboard-page/TasksBoard";
 import useTheme from "~/context/themeContext";
+import Boards from "./Boards";
 import type { AreaPoint } from "~/components/utils/dayStats";
+
+type TasksDashboardProps = {
+  type: "tasks";
+  statsChartData: { title: string; chartData: any }[];
+  areaChartData: AreaPoint[];
+  searchEvent: RefObject<string | null>;
+  formValues: any;
+  dueValue: any;
+  errors: any;
+  formError: any;
+  handleDueDateChange: any;
+  mutation: any;
+  onSubmit: any;
+  updateFunc: any;
+  validateField: any;
+};
+
+
+type DashboardProps = TasksDashboardProps;
 
 const MemSideRays = memo(({ theme }: { theme: "light" | "dark" }) => (
   <SideRays
@@ -34,33 +53,7 @@ const MemSideRays = memo(({ theme }: { theme: "light" | "dark" }) => (
   />
 ));
 
-export default function DashboardPage({
-  statsChartData,
-  areaChartData,
-  searchEvent,
-  formValues,
-  dueValue,
-  errors,
-  formError,
-  handleDueDateChange,
-  mutation,
-  onSubmit,
-  updateFunc,
-  validateField,
-}: {
-  statsChartData: { title: string; chartData: any }[];
-  areaChartData: AreaPoint[];
-  searchEvent: RefObject<string | null>;
-  formValues: any;
-  dueValue: any;
-  errors: any;
-  formError: any;
-  handleDueDateChange: any;
-  mutation: any;
-  onSubmit: any;
-  updateFunc: any;
-  validateField: any;
-}) {
+export default function DashboardPage(props: DashboardProps) {
   const { theme } = useTheme();
 
   return (
@@ -73,7 +66,7 @@ export default function DashboardPage({
 
       <main className="pt-25 mx-auto max-w-460 p-4 rounded-t-[30px grid-cols-1 min-[1250px]:grid-cols-4 min-[1250px]:grid-rows-[11rem_20rem_1fr] gap-3 overflow-y-auto scrollbar-thin grid backdrop-blur-xl in-[.dark]:backdrop-blur-[2.2px]">
         <section className="flex flex-wrap gap-3 *:flex-1 *:min-w-56 min-[1250px]:col-span-3">
-          {statsChartData.map((sec) => (
+          {props.statsChartData.map((sec) => (
             <StatsChart
               chartData={sec.chartData}
               key={sec.title}
@@ -83,22 +76,25 @@ export default function DashboardPage({
         </section>
         <section className="border border-[hsl(from_var(--text-primary)_h_s_l_/.16)] min-[1250px]:row-span-2 rounded-2xl [content-visibility:revert!important] flex flex-col p-3 gap-2">
           <CreateTaskForm
-            values={formValues}
-            dueValue={dueValue}
-            errors={errors}
-            formError={formError}
-            handleDueDateChange={handleDueDateChange}
-            mutation={mutation}
-            onSubmit={onSubmit}
-            updateFunc={updateFunc}
-            validateField={validateField}
+            values={props.formValues}
+            dueValue={props.dueValue}
+            errors={props.errors}
+            formError={props.formError}
+            handleDueDateChange={props.handleDueDateChange}
+            mutation={props.mutation}
+            onSubmit={props.onSubmit}
+            updateFunc={props.updateFunc}
+            validateField={props.validateField}
           />
         </section>
         <section className="border border-[hsl(from_var(--text-primary)_h_s_l_/.16)] min-[1250px]:col-span-3 min-h-80 min-w-0 rounded-2xl">
-          <AreaChartComp chartData={areaChartData} />
+          <AreaChartComp chartData={props.areaChartData} />
         </section>
         <section className="border border-[hsl(from_var(--text-primary)_h_s_l_/.16)] min-[1250px]:col-span-4 rounded-2xl">
-          <TasksBoard locationSearch={searchEvent?.current ?? ""} />
+          <Boards
+            type="tasks"
+            locationSearch={props.searchEvent?.current ?? ""}
+          />
         </section>
       </main>
 

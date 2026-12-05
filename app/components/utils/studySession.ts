@@ -1,6 +1,4 @@
 import type {
-  RawRelation,
-  RawStudySession,
   SessionFilter,
   SessionKind,
   StudySession,
@@ -32,64 +30,6 @@ export function normalizeSessionKind(value: unknown): SessionKind | null {
   return KIND_ALIASES.get(value?.toLowerCase()?.replace(/[\s_-]+/g, "")) ?? null;
 }
 
-function parseTime(value: unknown): number | null {
-  if (typeof value !== "string" || value === "") return null;
-  const ms = Date.parse(value);
-  return Number.isNaN(ms) ? null : ms;
-}
-
-function relationLabel(
-  relation: RawRelation | null | undefined,
-): string | null {
-  for (const candidate of [relation?.name, relation?.title]) {
-    if (typeof candidate === "string" && candidate.trim() !== "") {
-      return candidate.trim();
-    }
-  }
-  return null;
-}
-
-/**
- * Returns a completed session, or null when the record can't be trusted.
- *
- * A session counts as completed when it has a known type, a valid `startedAt` and
- * a positive `duration`. That mirrors FocusTimer, which only saves a session once
- * its countdown reaches zero. `endedAt` is optional: it is used when present and
- * not before `startedAt`, otherwise it is derived from `startedAt + duration`.
- *
- * `duration` is read as seconds, the unit FocusTimer saves.
- */
-export function normalizeSession(raw: RawStudySession) {
-  const kind = normalizeSessionKind(raw.sessionType);
-  const startedAtMs = parseTime(raw.startedAt);
-  const durationSeconds = Number(raw.duration);
-
-  if (
-    kind === null ||
-    startedAtMs === null ||
-    !Number.isFinite(durationSeconds) ||
-    durationSeconds <= 0
-  ) {
-    return null;
-  }
-
-  const reportedEndMs = parseTime(raw.endedAt);
-  const hasValidEnd = reportedEndMs !== null && reportedEndMs >= startedAtMs;
-
-  return {
-    id: raw.id,
-    sessionType: kind,
-    startedAtMs,
-    endedAtMs: hasValidEnd
-      ? reportedEndMs
-      : startedAtMs + durationSeconds * 1000,
-    endedAtEstimated: !hasValidEnd,
-    durationSeconds,
-    subjectName: relationLabel(raw.subject),
-    taskTitle: relationLabel(raw.task),
-  };
-}
-
 /* -------------------------------------------------------------------------- */
 /* Statistics and filtering                                                   */
 /* -------------------------------------------------------------------------- */
@@ -102,9 +42,12 @@ export function computeStats(sessions: readonly StudySession[]) {
 
   for (const session of sessions) {
     if (normalizeSessionKind(session) !== "focusTimer") continue;
-    focusSeconds += session.duration;
+    focusSeconds += Number(session.duration) || 0;
     focusCount += 1;
-    longestFocusSeconds = Math.max(longestFocusSeconds, session.duration);
+    longestFocusSeconds = Math.max(
+      longestFocusSeconds,
+      Number(session.duration) || 0,
+    );
   }
 
   return {
@@ -200,8 +143,9 @@ export const isYesterday = (value: unknown) => {
 };
 
 /** "Oct 14, 10:30 AM", with the year added for dates outside the current year. */
-export function formatDateTime(ms: number): string {
-  const date = new Date(ms);
+export function formatDateTime(value: number | string | Date): string {
+  const date = new Date(value instanceof Date ? value.getTime() : value);
+  if (Number.isNaN(date.getTime())) return "Invalid date";
   const sameYear = date.getFullYear() === new Date().getFullYear();
   let time = (sameYear ? dateTimeFormat : dateTimeWithYearFormat).format(date);
   const today = isToday(date);
@@ -217,8 +161,13 @@ export function formatDateTime(ms: number): string {
 }
 
 /** Just the time when the session ended on the day it started, otherwise date and time. */
-export function formatEndTime(startMs: number, endMs: number): string {
-  const sameDay =
-    new Date(startMs).toDateString() === new Date(endMs).toDateString();
-  return sameDay ? timeFormat.format(endMs) : formatDateTime(endMs);
+export function formatEndTime(
+  startValue: number | string | Date,
+  endValue: number | string | Date,
+): string {
+  const start = new Date(startValue instanceof Date ? startValue.getTime() : startValue);
+  const end = new Date(endValue instanceof Date ? endValue.getTime() : endValue);
+  if (Number.isNaN(end.getTime())) return "—";
+  const sameDay = start.toDateString() === end.toDateString();
+  return sameDay ? timeFormat.format(end) : formatDateTime(end);
 }

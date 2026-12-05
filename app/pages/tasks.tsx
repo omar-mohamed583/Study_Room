@@ -30,8 +30,8 @@ import {
   type TaskFormErrors,
   type TaskFormValues,
 } from "~/lib/taskForm";
-import lightLogo from "~/assets/light-logo.svg";
-import darkLogo from "~/assets/dark-logo.svg";
+import lightLogo from "../assets/light-logo.svg";
+import darkLogo from "../assets/dark-logo.svg";
 
 export const links: LinksFunction = () => [
   {
@@ -256,6 +256,7 @@ export default function tasks() {
 
   return (
     <DashboardPage
+      type="tasks"
       statsChartData={statsChartData}
       areaChartData={areaChartData}
       searchEvent={task}
