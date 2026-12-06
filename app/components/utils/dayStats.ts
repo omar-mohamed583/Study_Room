@@ -9,9 +9,9 @@ export type DayStat = {
 };
 
 type SessionLike = {
-  startedAt: number | string | Date;
-  duration: number | string;
-  sessionType: string;
+  startedAt?: number | string | Date | null;
+  duration?: number | string | null;
+  sessionType?: string | null;
 };
 
 export type DayPoint = { day: string; value: number };
@@ -66,7 +66,8 @@ export function buildDailyStats(tasks: Task[], sessions: SessionLike[]) {
   }
 
   for (const session of sessions) {
-    if (session.sessionType !== "focusTimer") continue;
+    if (session.sessionType !== "focusTimer" || session.startedAt == null)
+      continue;
     const seconds = Number(session.duration);
     if (!Number.isFinite(seconds) || seconds <= 0) continue;
 

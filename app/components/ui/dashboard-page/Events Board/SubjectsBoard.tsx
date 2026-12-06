@@ -12,14 +12,14 @@ import {
   matchesCreatedFilter,
   parseDate,
   type CreatedPreset,
-} from "~/utils/dates";
+} from "~/components/utils/dates";
 import {
   getExamStatus,
   getTaskStatus,
   isFocusSession,
   sessionMinutes,
   type SessionLike,
-} from "~/utils/studyStatus";
+} from "~/components/utils/studyStatus";
 import {
   BoardBody,
   BoardHeader,
@@ -38,7 +38,7 @@ import {
   SearchField,
   type Option,
 } from "./FilterControls";
-import { searchFromLocation, useBoardFilters } from "./useBoardFilters";
+import { searchFromLocation, useBoardFilters } from "~/hooks/useBoardFilters";
 
 /* -------------------------------------------------------------------------- */
 /*  Types                                                                     */

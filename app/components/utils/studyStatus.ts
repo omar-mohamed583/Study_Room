@@ -11,7 +11,7 @@ export type ExamStatus = "today" | "upcoming" | "past";
  */
 export type SessionLike = Pick<
   StudySession,
-  "sessionType" | "duration" | "subject" | "task" | "exam"
+  "sessionType" | "duration" | "startedAt" | "subject" | "task" | "exam"
 >;
 
 export function getTaskStatus(

@@ -1,5 +1,6 @@
 import type { MetaFunction } from "react-router";
 import DashboardPage from "~/components/ui/dashboard-page/DashboardPage";
+import CreateEventForm from "~/components/ui/dashboard-page/Create Event Form/CreateEventForm";
 
 export const meta: MetaFunction = () => [
   {
@@ -12,5 +13,10 @@ export const meta: MetaFunction = () => [
 ];
 
 export default function Dashboard() {
-  return <DashboardPage type="all" />;
+  return (
+    <DashboardPage
+      type="all"
+      form={<CreateEventForm type="tasks" />}
+    />
+  );
 }

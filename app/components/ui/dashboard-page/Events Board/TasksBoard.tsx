@@ -10,12 +10,12 @@ import {
   parseDate,
   toDateKey,
   type CreatedPreset,
-} from "../../utils/dates";
+} from "../../../utils/dates";
 import {
   focusMinutes,
   getTaskStatus,
   type TaskStatus,
-} from "../../utils/studyStatus";
+} from "../../../utils/studyStatus";
 import {
   BADGE_BASE,
   BoardBody,
@@ -35,7 +35,10 @@ import {
   SearchField,
   type Option,
 } from "./FilterControls";
-import { searchFromLocation, useBoardFilters } from "../../../hooks/useBoardFilters";
+import {
+  searchFromLocation,
+  useBoardFilters,
+} from "../../../../hooks/useBoardFilters";
 
 /* -------------------------------------------------------------------------- */
 /*  Types                                                                     */

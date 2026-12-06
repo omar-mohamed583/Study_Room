@@ -10,14 +10,16 @@ import { BoardSkeleton, type BoardProps } from "./BoardParts";
 
 export type BoardType = "tasks" | "exams" | "subjects";
 
-
 const BOARDS: Record<
   BoardType,
   { label: string; Board: ComponentType<BoardProps> }
 > = {
   tasks: { label: "Tasks", Board: lazy(() => import("./TasksBoard")) },
   exams: { label: "Exams", Board: lazy(() => import("./ExamsBoard")) },
-  subjects: { label: "Subjects", Board: lazy(() => import("./SubjectsBoard")) },
+  subjects: {
+    label: "Subjects",
+    Board: lazy(() => import("./SubjectsBoard")),
+  },
 };
 
 const TYPES = Object.keys(BOARDS) as BoardType[];

@@ -10,14 +10,14 @@ import {
   parseDate,
   toDateKey,
   type CreatedPreset,
-} from "~/utils/dates";
+} from "~/components/utils/dates";
 import {
   getExamStatus,
   isFocusSession,
   sessionMinutes,
   type ExamStatus,
   type SessionLike,
-} from "~/utils/studyStatus";
+} from "~/components/utils/studyStatus";
 import {
   BADGE_BASE,
   BoardBody,
@@ -37,7 +37,7 @@ import {
   SearchField,
   type Option,
 } from "./FilterControls";
-import { searchFromLocation, useBoardFilters } from "./useBoardFilters";
+import { searchFromLocation, useBoardFilters } from "~/hooks/useBoardFilters";
 
 /* -------------------------------------------------------------------------- */
 /*  Types                                                                     */

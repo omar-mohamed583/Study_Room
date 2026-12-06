@@ -1,5 +1,3 @@
-import { getIcon } from "~/components/providers/themeContextprovider";
-import useTheme from "~/context/themeContext";
 import type { Task } from "~/types/taskType";
 
 export const TASK_LIMITS = {
@@ -164,14 +162,19 @@ export function toTaskPayload(v: TaskFormValues): NewTaskPayload {
 /* Server errors                                                       */
 /* ------------------------------------------------------------------ */
 
-const SERVER_FIELD: Record<string, keyof TaskFormValues> = {
+const SERVER_FIELD: Record<string, string> = {
   title: "title",
   description: "description",
   dueDate: "dueDate",
+  examDate: "examDate",
   calendarAllDay: "calendarAllDay",
   priority: "priority",
   estimatedDuration: "estimatedDuration",
   subject: "subjectId",
+  subjectIds: "subjectIds",
+  name: "name",
+  color: "color",
+  icon: "icon",
 };
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -189,27 +192,13 @@ const sentence = (s: string) => {
  */
 export function parseServerErrors(err: unknown): {
   form: string | null;
-  fields: TaskFormErrors;
+  fields: Record<string, string>;
 } {
-  const { setToast } = useTheme();
-
-  const fields: TaskFormErrors = {};
+  const fields: Record<string, string> = {};
   let msg = "";
-
-  const updateToast = () =>
-    setToast(
-      {
-        description: msg,
-        title: "Error",
-        actionBtnText: "dismiss",
-      },
-      "fail",
-    );
 
   if (err instanceof TypeError) {
     msg = "Can't reach the server. Check your connection and try again.";
-    updateToast();
-
     return {
       form: msg,
       fields,
@@ -239,15 +228,11 @@ export function parseServerErrors(err: unknown): {
 
   if (/relation/i.test(message) && !fields.subjectId) {
     msg = "This subject no longer exists. Pick another or choose none.";
-    updateToast();
-
     fields.subjectId = msg;
   }
 
   if (Object.keys(fields).length) {
     msg = "Some fields need attention. Fix them and try again.";
-    updateToast();
-
     return {
       form: msg,
       fields,
@@ -257,8 +242,6 @@ export function parseServerErrors(err: unknown): {
   if (status === 401 || status === 403) {
     msg =
       "Your session expired or you don't have permission. Sign in again, then retry.";
-    updateToast();
-
     return {
       form: msg,
       fields,
@@ -266,15 +249,11 @@ export function parseServerErrors(err: unknown): {
   }
   if (status === 429) {
     msg = "Too many requests. Wait a moment and try again.";
-    updateToast();
-
     return { form: msg, fields };
   }
   if (status && status >= 500) {
     msg =
       "The server hit an error. Your input is still here, so try again in a moment.";
-    updateToast();
-
     return {
       form: msg,
       fields,
@@ -284,9 +263,7 @@ export function parseServerErrors(err: unknown): {
   msg =
     status === 400 && message
       ? sentence(message)
-      : "Couldn't create the task. Try again.";
-  updateToast();
-
+      : "Couldn't create this item. Try again.";
   return {
     form: msg,
     fields,
