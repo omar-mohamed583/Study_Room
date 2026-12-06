@@ -14,7 +14,6 @@ import LoadingComponent from "~/components/ui/global/LoadingComponent";
 import Stepper from "~/components/ui/login/stepper";
 import lightLogo from "~/assets/light-logo.svg";
 import darkLogo from "~/assets/dark-logo.svg";
-import Header from "~/components/layout/Header";
 
 export const links: LinksFunction = () => [
   {
@@ -288,8 +287,6 @@ export default function ForgetPassword() {
   }
 
   return (
-    <>
-      <Header />
       <main className="relative grid min-h-dvh place-content-center pb-10 pt-28">
         <GradientWaves
           horizonColor={"#0032e6"}
@@ -355,6 +352,5 @@ export default function ForgetPassword() {
 
         <LoadingComponent loadingState={isLoading} />
       </main>
-    </>
   );
 }

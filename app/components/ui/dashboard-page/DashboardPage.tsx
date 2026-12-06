@@ -11,7 +11,7 @@ import useTheme from "~/context/themeContext";
 import Boards from "./Boards";
 import type { AreaPoint } from "~/components/utils/dayStats";
 
-type TasksDashboardProps = {
+type DashboardProps = {
   type: "tasks";
   statsChartData: { title: string; chartData: any }[];
   areaChartData: AreaPoint[];
@@ -26,13 +26,6 @@ type TasksDashboardProps = {
   updateFunc: any;
   validateField: any;
 };
-
-type DashboardPageProps =
-  | TasksDashboardProps
-  | {
-      type: "exams" | "subjects" | "all";
-      searchEvent?: RefObject<string | null>;
-    };
 
 const MemSideRays = memo(({ theme }: { theme: "light" | "dark" }) => (
   <SideRays
@@ -57,7 +50,7 @@ const MemSideRays = memo(({ theme }: { theme: "light" | "dark" }) => (
   />
 ));
 
-export default function DashboardPage(props: DashboardPageProps) {
+export default function DashboardPage(props: DashboardProps) {
   const { theme } = useTheme();
 
   return (
