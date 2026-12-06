@@ -27,8 +27,12 @@ type TasksDashboardProps = {
   validateField: any;
 };
 
-
-type DashboardProps = TasksDashboardProps;
+type DashboardPageProps =
+  | TasksDashboardProps
+  | {
+      type: "exams" | "subjects" | "all";
+      searchEvent?: RefObject<string | null>;
+    };
 
 const MemSideRays = memo(({ theme }: { theme: "light" | "dark" }) => (
   <SideRays
@@ -53,7 +57,7 @@ const MemSideRays = memo(({ theme }: { theme: "light" | "dark" }) => (
   />
 ));
 
-export default function DashboardPage(props: DashboardProps) {
+export default function DashboardPage(props: DashboardPageProps) {
   const { theme } = useTheme();
 
   return (
@@ -64,7 +68,13 @@ export default function DashboardPage(props: DashboardProps) {
 
       <Header />
 
-      <main className="pt-25 mx-auto max-w-460 p-4 rounded-t-[30px grid-cols-1 min-[1250px]:grid-cols-4 min-[1250px]:grid-rows-[11rem_20rem_1fr] gap-3 overflow-y-auto scrollbar-thin grid backdrop-blur-xl in-[.dark]:backdrop-blur-[2.2px]">
+      <main
+        className={`pt-25 mx-auto max-w-460 p-4 rounded-t-[30px grid-cols-1 gap-3 overflow-y-auto scrollbar-thin grid backdrop-blur-xl in-[.dark]:backdrop-blur-[2.2px] ${
+          props.type === "tasks"
+            ? "min-[1250px]:grid-cols-4 min-[1250px]:grid-rows-[11rem_20rem_1fr]"
+            : ""
+        }`}
+      >
         <section className="flex flex-wrap gap-3 *:flex-1 *:min-w-56 min-[1250px]:col-span-3">
           {props.statsChartData.map((sec) => (
             <StatsChart
@@ -90,9 +100,14 @@ export default function DashboardPage(props: DashboardProps) {
         <section className="border border-[hsl(from_var(--text-primary)_h_s_l_/.16)] min-[1250px]:col-span-3 min-h-80 min-w-0 rounded-2xl">
           <AreaChartComp chartData={props.areaChartData} />
         </section>
-        <section className="border border-[hsl(from_var(--text-primary)_h_s_l_/.16)] min-[1250px]:col-span-4 rounded-2xl">
+
+        <section
+          className={`border border-[hsl(from_var(--text-primary)_h_s_l_/.16)] rounded-2xl ${
+            props.type === "tasks" ? "min-[1250px]:col-span-4" : ""
+          }`}
+        >
           <Boards
-            type="tasks"
+            type={props.type === "all" ? "all" : props.type}
             locationSearch={props.searchEvent?.current ?? ""}
           />
         </section>

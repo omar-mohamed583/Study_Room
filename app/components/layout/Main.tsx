@@ -336,7 +336,7 @@ export default function DefaultMain() {
             alignContentBetween
           >
             <div className="px-3">
-              <h2 className="font-medium text-3xl text-white leading-[normal] text-center">
+              <h2 className="font-bold text-3xl text-white leading-[normal] text-center">
                 {now < 20 && now > 5 ? "Have A Good Day" : "Welcome Night Owl"}
                 <br></br>
                 <Suspense
@@ -557,7 +557,7 @@ function DefaultMainSection({
     >
       {sectionTitle && (
         <header className="p-4 grid gap-1.5">
-          <h2 className="text-xl flex gap-2 items-center leading-[normal] font-medium">
+          <h2 className="text-xl flex gap-2 items-center leading-[normal] font-extrabold">
             {sectionTitleLogo}
             {sectionTitle}
           </h2>

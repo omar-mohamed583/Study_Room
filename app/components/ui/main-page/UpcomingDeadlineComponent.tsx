@@ -41,7 +41,7 @@ export default function UpcomingDeadlines({
       <header className="p-4 sm:px-5">
         <h2
           id={headingId}
-          className="text-xl font-semibold tracking-tight flex gap-2 items-center"
+          className="text-xl font-extrabold flex gap-2 items-center"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -60,7 +60,7 @@ export default function UpcomingDeadlines({
             <path d="m14 18 4-4 4 4" />
             <path d="M18 22v-8" />
           </svg>
-          Upcoming deadlines
+          Upcoming Deadlines
         </h2>
         {summary && (
           <p className="mt-1 text-(--text-secondary) [font-size:var(--sm-text)]">
