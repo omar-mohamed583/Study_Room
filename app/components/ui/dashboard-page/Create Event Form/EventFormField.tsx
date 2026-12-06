@@ -1,8 +1,13 @@
-import { memo, useCallback, useMemo } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef } from "react";
+import {
+  BlossomColorPicker,
+  hexToHsl,
+} from "@dayflow/blossom-color-picker";
+import "@dayflow/blossom-color-picker/styles.css";
 import { DatePickerField } from "~/components/ui/global/date picker/DatePicker";
-import { SUBJECT_COLORS } from "./SubjectForm";
 import { PRIORITIES } from "~/lib/taskForm";
 import type { Theme } from "~/types/customContextType";
+import { SUBJECT_COLORS } from "./SubjectForm";
 import {
   Counter,
   Field,
@@ -419,27 +424,14 @@ const ColorField = memo(function ColorField({
   return (
     <fieldset className="grid gap-1.5">
       <legend className={legendClass(theme)}>{def.label}</legend>
-      <div className="grid grid-cols-8 gap-1.5">
-        {SUBJECT_COLORS.map((color) => (
-          <label
-            key={color.value}
-            className="relative"
-          >
-            <input
-              type="radio"
-              name={def.name}
-              value={color.value}
-              checked={value === color.value}
-              onChange={() => onChange(def.name, color.value)}
-              aria-label={color.name}
-              className="peer sr-only"
-            />
-            <span
-              className="block aspect-square cursor-pointer rounded-full transition-shadow duration-200 peer-checked:ring-2 peer-checked:ring-(--text-primary) peer-checked:ring-offset-2 peer-checked:ring-offset-background peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ring"
-              style={{ backgroundColor: color.value }}
-            />
-          </label>
-        ))}
+      <div className="flex items-center gap-3">
+        <DayflowColorPicker
+          value={value}
+          onChange={(color) => onChange(def.name, color)}
+        />
+        <span className="font-mono text-xs uppercase text-(--text-secondary)">
+          {value}
+        </span>
       </div>
       {error && (
         <FieldError id={`${uid}-${def.name}-error`}>{error}</FieldError>
@@ -447,6 +439,53 @@ const ColorField = memo(function ColorField({
     </fieldset>
   );
 });
+
+function DayflowColorPicker({
+  value,
+  onChange,
+}: {
+  value: string;
+  onChange: (color: string) => void;
+}) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const pickerRef = useRef<BlossomColorPicker | null>(null);
+  const onChangeRef = useRef(onChange);
+  onChangeRef.current = onChange;
+
+  const parsedColor = useMemo(() => hexToHsl(value), [value]);
+  const pickerValue = useMemo(
+    () => ({
+      hue: parsedColor.h,
+      saturation: parsedColor.s,
+      lightness: parsedColor.l,
+      alpha: 100,
+      layer: "outer" as const,
+    }),
+    [parsedColor],
+  );
+
+  useEffect(() => {
+    if (!containerRef.current) return;
+    const picker = new BlossomColorPicker(containerRef.current, {
+      value: pickerValue,
+      colors: SUBJECT_COLORS.map((color) => color.value),
+      onChange: (color) => onChangeRef.current(color.hex),
+      coreSize: 36,
+      petalSize: 20,
+    });
+    pickerRef.current = picker;
+    return () => {
+      picker.destroy();
+      pickerRef.current = null;
+    };
+  }, []);
+
+  useEffect(() => {
+    pickerRef.current?.setValue(pickerValue);
+  }, [pickerValue]);
+
+  return <div ref={containerRef} className="min-h-10 min-w-10" />;
+}
 
 /* -------------------------------------------------------------------------- */
 /*  Renderer: picks the component for a field definition                      */

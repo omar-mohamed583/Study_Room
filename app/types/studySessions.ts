@@ -1,7 +1,5 @@
-/** The three kinds of session FocusTimer records. */
 export type SessionKind = "focusTimer" | "shortBreak" | "longBreak";
 
-/** Value held by the history filter. */
 export type SessionFilter = "all" | SessionKind;
 
 export interface RawRelation {
@@ -11,7 +9,6 @@ export interface RawRelation {
   title?: string | null;
 }
 
-/** A study-session record as returned by the API or populated on an event. */
 export interface StudySession {
   id: number;
   documentId?: string;

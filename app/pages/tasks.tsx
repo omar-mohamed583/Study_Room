@@ -7,14 +7,7 @@ import {
 } from "react-router";
 import DashboardPage from "~/components/ui/dashboard-page/DashboardPage";
 import CreateEventForm from "~/components/ui/dashboard-page/Create Event Form/CreateEventForm";
-import {
-  buildAreaChartData,
-  buildCreatedTasksSeries,
-  buildDailyStats,
-  lastDays,
-  type DayPoint,
-  type DayStat,
-} from "~/components/utils/dayStats";
+import { buildDashboardCharts } from "~/components/utils/dashboardCharts";
 import useStudyData from "~/context/studyDataContext";
 import lightLogo from "../assets/light-logo.svg";
 import darkLogo from "../assets/dark-logo.svg";
@@ -40,10 +33,7 @@ export const meta: MetaFunction = () => [
 ];
 
 export default function Tasks() {
-  const {
-    tasks: { data: tasks },
-    sessions: { data: sessions },
-  } = useStudyData();
+  const data = useStudyData();
   const location = useLocation();
   const navigate = useNavigate();
   const taskId = location.pathname.split("/")[2] ?? "";
@@ -54,41 +44,22 @@ export default function Tasks() {
     }
   }, [location.pathname, navigate, taskId]);
 
-  const dailyStats = useMemo(
-    () => buildDailyStats(tasks ?? [], sessions ?? []),
-    [tasks, sessions],
+  const charts = useMemo(
+    () =>
+      buildDashboardCharts("tasks", {
+        tasks: data.tasks.data,
+        exams: data.exams.data,
+        subjects: data.subjects.data,
+        sessions: data.sessions.data,
+      }),
+    [data.tasks.data, data.exams.data, data.subjects.data, data.sessions.data],
   );
-
-  const series = useMemo(() => {
-    const days = lastDays();
-    const toSeries = (pick: (stat?: DayStat) => number): DayPoint[] =>
-      days.map((day) => ({ day, value: pick(dailyStats.get(day)) }));
-
-    return {
-      created: buildCreatedTasksSeries(tasks ?? []),
-      completed: toSeries((stat) => stat?.completed.length ?? 0),
-      hours: toSeries(
-        (stat) => Math.round(((stat?.focusSeconds ?? 0) / 3600) * 10) / 10,
-      ),
-    };
-  }, [dailyStats, tasks]);
-
-  const areaChartData = useMemo(
-    () => buildAreaChartData(series.created, series.completed),
-    [series],
-  );
-
-  const statsChartData = [
-    { title: "tasks", chartData: series.created },
-    { title: "completed", chartData: series.completed },
-    { title: "hours", chartData: series.hours },
-  ];
 
   return (
     <DashboardPage
       type="tasks"
-      statsChartData={statsChartData}
-      areaChartData={areaChartData}
+      statsChartData={charts.statsChartData}
+      areaChartData={charts.areaChartData}
       locationSearch={taskId}
       form={<CreateEventForm type="tasks" />}
     />

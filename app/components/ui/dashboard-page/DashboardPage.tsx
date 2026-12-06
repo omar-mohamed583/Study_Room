@@ -8,12 +8,12 @@ import AreaChartComp from "~/components/ui/global/AreaChart";
 import StatsChart from "~/components/ui/global/StatsChart";
 import useTheme from "~/context/themeContext";
 import Boards, { type BoardType } from "./Events Board/Boards";
-import type { AreaPoint, DayPoint } from "~/components/utils/dayStats";
+import type { DashboardCharts } from "~/components/utils/dashboardCharts";
 
 type DashboardProps = {
   type: "all" | BoardType;
-  statsChartData?: { title: string; chartData: DayPoint[] }[];
-  areaChartData?: AreaPoint[];
+  statsChartData: DashboardCharts["statsChartData"];
+  areaChartData: DashboardCharts["areaChartData"];
   locationSearch?: string;
   form?: ReactNode;
 };
@@ -59,42 +59,29 @@ export default function DashboardPage({
       <Header />
 
       <main
-        className={`pt-25 mx-auto max-w-460 p-4 rounded-t-[30px] grid-cols-1 gap-3 overflow-y-auto scrollbar-thin grid backdrop-blur-xl in-[.dark]:backdrop-blur-[2.2px] ${
-          type === "tasks"
-            ? "min-[1250px]:grid-cols-4 min-[1250px]:grid-rows-[11rem_20rem_1fr]"
-            : ""
-        }`}
+        className="pt-25 mx-auto max-w-460 grid grid-cols-1 gap-3 overflow-y-auto rounded-t-[30px] p-4 scrollbar-thin backdrop-blur-xl in-[.dark]:backdrop-blur-[2.2px] min-[1250px]:grid-cols-4 min-[1250px]:grid-rows-[11rem_20rem_1fr]"
       >
-
-          <section className="flex flex-wrap gap-3 *:flex-1 *:min-w-56 min-[1250px]:col-span-3">
-            {statsChartData.map((sec) => (
-              <StatsChart
-                chartData={sec.chartData}
-                key={sec.title}
-                title={sec.title}
-              />
-            ))}
-          </section>
+        <section className="flex flex-wrap gap-3 *:min-w-56 *:flex-1 min-[1250px]:col-span-3">
+          {statsChartData.map((sec) => (
+            <StatsChart
+              chartData={sec.chartData}
+              key={sec.title}
+              title={sec.title}
+            />
+          ))}
+        </section>
 
         {form && (
-          <section
-            className={`border border-[hsl(from_var(--text-primary)_h_s_l_/.16)] rounded-2xl [content-visibility:revert!important] flex flex-col p-3 gap-2 ${
-              type === "tasks"
-                ? "min-[1250px]:row-span-2"
-                : ""
-            }`}
-          >
+          <section className="flex flex-col gap-2 rounded-2xl border border-[hsl(from_var(--text-primary)_h_s_l_/.16)] p-3 [content-visibility:revert!important] min-[1250px]:row-span-2">
             {form}
           </section>
         )}
-          <section className="border border-[hsl(from_var(--text-primary)_h_s_l_/.16)] min-[1250px]:col-span-3 min-h-80 min-w-0 rounded-2xl">
-            <AreaChartComp chartData={areaChartData ?? []} />
-          </section>
+        <section className="min-h-80 min-w-0 rounded-2xl border border-[hsl(from_var(--text-primary)_h_s_l_/.16)] min-[1250px]:col-span-3">
+          <AreaChartComp chartData={areaChartData} />
+        </section>
 
         <section
-          className={`border border-[hsl(from_var(--text-primary)_h_s_l_/.16)] rounded-2xl ${
-            type === "tasks" ? "min-[1250px]:col-span-4" : ""
-          }`}
+          className="rounded-2xl border border-[hsl(from_var(--text-primary)_h_s_l_/.16)] min-[1250px]:col-span-4"
         >
           <Boards
             type={type === "all" ? "all" : type}
