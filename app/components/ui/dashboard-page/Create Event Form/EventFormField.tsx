@@ -1,8 +1,5 @@
 import { memo, useCallback, useEffect, useMemo, useRef } from "react";
-import {
-  BlossomColorPicker,
-  hexToHsl,
-} from "@dayflow/blossom-color-picker";
+import { BlossomColorPicker, hexToHsl } from "@dayflow/blossom-color-picker";
 import "@dayflow/blossom-color-picker/styles.css";
 import { DatePickerField } from "~/components/ui/global/date picker/DatePicker";
 import { PRIORITIES } from "~/lib/taskForm";
@@ -422,14 +419,17 @@ const ColorField = memo(function ColorField({
   onChange,
 }: Common & { def: Kind<"color">; value: string; onChange: ChangeFn }) {
   return (
-    <fieldset className="grid gap-1.5">
+    <fieldset className="grid gap-1.5 w-full h-full">
       <legend className={legendClass(theme)}>{def.label}</legend>
-      <div className="flex items-center gap-3">
+      <div className="grid justify-center gap-1.5">
         <DayflowColorPicker
           value={value}
           onChange={(color) => onChange(def.name, color)}
         />
-        <span className="font-mono text-xs uppercase text-(--text-secondary)">
+        <span
+          className="block max-w-fit mx-auto px-2.5 py-1 font-mono text-xs uppercase text-center rounded-xl leading-[normal] tracking-wide font-bold select-all"
+          style={{ background: `contrast-color(${value})`, color: value }}
+        >
           {value}
         </span>
       </div>
@@ -470,8 +470,8 @@ function DayflowColorPicker({
       value: pickerValue,
       colors: SUBJECT_COLORS.map((color) => color.value),
       onChange: (color) => onChangeRef.current(color.hex),
-      coreSize: 36,
-      petalSize: 20,
+      coreSize: 100,
+      petalSize: 50,
     });
     pickerRef.current = picker;
     return () => {
@@ -484,7 +484,12 @@ function DayflowColorPicker({
     pickerRef.current?.setValue(pickerValue);
   }, [pickerValue]);
 
-  return <div ref={containerRef} className="min-h-10 min-w-10" />;
+  return (
+    <div
+      ref={containerRef}
+      className="block"
+    />
+  );
 }
 
 /* -------------------------------------------------------------------------- */
