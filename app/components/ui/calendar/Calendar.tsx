@@ -5,7 +5,7 @@ import {
 } from "@dayflow/core";
 import "@dayflow/core/dist/styles.components.css";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import useTheme from "~/context/themeContext";
+import useTheme from "~/context/globalContext";
 import { apiFetch } from "~/api/api";
 import { queryKeys } from "~/api/queryKeys";
 import {

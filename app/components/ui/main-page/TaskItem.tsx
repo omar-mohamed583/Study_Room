@@ -4,7 +4,7 @@ import { Check, Pen, Play } from "lucide-react";
 import { Link, useNavigate } from "react-router";
 import { apiFetch } from "~/api/api";
 import { queryKeys } from "~/api/queryKeys";
-import useTheme from "~/context/themeContext";
+import useTheme from "~/context/globalContext";
 import type { Task } from "~/types/taskType";
 
 export default function TaskItem({ task }: { task: Task }) {

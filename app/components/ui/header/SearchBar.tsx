@@ -9,7 +9,7 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import useStudyData from "~/context/studyDataContext";
-import useTheme from "~/context/themeContext";
+import useTheme from "~/context/globalContext";
 
 type EventType = "task" | "subject" | "exam";
 type Filter = EventType | "";

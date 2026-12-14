@@ -2,7 +2,7 @@ import { AreaChart, Area } from "../charts/area-chart";
 import { Grid } from "../charts/grid";
 import { XAxis } from "../charts/x-axis";
 import { ChartTooltip } from "../charts/tooltip/chart-tooltip";
-import useTheme from "~/context/themeContext";
+import useTheme from "~/context/globalContext";
 
 export default function AreaChartComp({
   chartData,

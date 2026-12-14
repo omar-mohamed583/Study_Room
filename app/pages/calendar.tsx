@@ -12,7 +12,7 @@ import type { EventType } from "~/components/ui/calendar/calendarTypes";
 import LoadingComponent from "~/components/ui/global/LoadingComponent";
 import NotificationModal from "~/components/ui/global/NotificationModal";
 import useStudyData from "~/context/studyDataContext";
-import useTheme from "~/context/themeContext";
+import useTheme from "~/context/globalContext";
 import { useMemo, useTransition } from "react";
 import lightLogo from "~/assets/light-logo.svg";
 import darkLogo from "~/assets/dark-logo.svg";

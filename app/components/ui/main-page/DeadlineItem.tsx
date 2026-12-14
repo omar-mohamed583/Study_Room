@@ -133,7 +133,7 @@ export default function DeadlineItem({ deadline }: { deadline: Deadline }) {
             </span>
           )}
           <span
-            className={`shrink-0 rounded-full px-2 py-0.5 text-[12px] font-medium ${kindStyle.badge} items-center leading-[normal]`}
+            className={`shrink-0 rounded-full px-1.75 py-[0.155rem] text-[10.5px] font-medium ${kindStyle.badge} items-center leading-[normal]`}
           >
             {kindStyle.label}
           </span>

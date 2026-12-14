@@ -12,7 +12,7 @@ import {
   type QueryKey,
 } from "@tanstack/react-query";
 import { apiFetch } from "~/api/api";
-import useTheme from "~/context/themeContext";
+import useTheme from "~/context/globalContext";
 import { parseServerErrors } from "~/lib/taskForm";
 import type { FieldDef } from "./EventFormField";
 
@@ -64,8 +64,15 @@ type Action =
 
 const hasKeys = (record: object) => Object.keys(record).length > 0;
 
-export function createInitialState(config: FormConfig): State {
-  return { values: config.empty, errors: {}, formError: null };
+export function createInitialState(
+  config: FormConfig,
+  initialValues?: FormValues,
+): State {
+  return {
+    values: { ...config.empty, ...initialValues },
+    errors: {},
+    formError: null,
+  };
 }
 
 export function createEventFormReducer(config: FormConfig) {
@@ -134,13 +141,24 @@ export function createEventFormReducer(config: FormConfig) {
 }
 
 
-export function useEventForm(config: FormConfig) {
+export function useEventForm(
+  config: FormConfig,
+  options: {
+    initialValues?: FormValues;
+    recordId?: string;
+    onSuccess?: () => void;
+    transformPayload?: (payload: unknown) => unknown;
+  } = {},
+) {
   const queryClient = useQueryClient();
   const { setToasts } = useTheme();
   const formRef = useRef<HTMLFormElement>(null);
 
   const reducer = useMemo(() => createEventFormReducer(config), [config]);
-  const [state, dispatch] = useReducer(reducer, config, createInitialState);
+  const [state, dispatch] = useReducer(
+    reducer,
+    createInitialState(config, options.initialValues),
+  );
 
   function focusField(name: string) {
     const el = formRef.current?.elements.namedItem(name);
@@ -154,11 +172,14 @@ export function useEventForm(config: FormConfig) {
 
   const mutation = useMutation({
     mutationFn: ({ payload }: { payload: unknown; label: string }) =>
-      apiFetch(config.endpoint, {
-        method: "POST",
+      apiFetch(
+        `${config.endpoint}${options.recordId ? `/${encodeURIComponent(options.recordId)}` : ""}`,
+        {
+        method: options.recordId ? "PUT" : "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ data: payload }),
-      }),
+        },
+      ),
 
     onSuccess: async (_data, { label }) => {
       await queryClient.invalidateQueries({ queryKey: config.queryKey });
@@ -166,12 +187,13 @@ export function useEventForm(config: FormConfig) {
         ...prev,
         {
           id: crypto.randomUUID(),
-          description: `${config.noun} ${label} was successfully created.`,
+          description: `${config.noun} ${label} was successfully ${options.recordId ? "updated" : "created"}.`,
           title: config.toastTitle,
           icon: "success",
         },
       ]);
-      dispatch({ type: "reset" });
+      if (!options.recordId) dispatch({ type: "reset" });
+      options.onSuccess?.();
     },
 
     onError: (err) => {
@@ -184,7 +206,7 @@ export function useEventForm(config: FormConfig) {
           ...previous,
           {
             id: crypto.randomUUID(),
-            title: "Couldn't create event",
+            title: `Couldn't ${options.recordId ? "update" : "create"} event`,
             description: form,
             icon: "fail",
           },
@@ -206,7 +228,9 @@ export function useEventForm(config: FormConfig) {
 
     dispatch({ type: "setErrors", errors: {} });
     mutation.mutate({
-      payload: config.toPayload(state.values),
+      payload:
+        options.transformPayload?.(config.toPayload(state.values)) ??
+        config.toPayload(state.values),
       label: String(state.values[config.labelField] ?? "").trim(),
     });
   }

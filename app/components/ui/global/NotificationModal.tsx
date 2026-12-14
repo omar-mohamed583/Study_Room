@@ -1,7 +1,7 @@
 import Reactdom from "react-dom";
 import SwipeToast from "./SwipeToast";
-import { getIcon } from "../../providers/themeContextprovider";
-import useTheme from "~/context/themeContext";
+import { getIcon } from "../../providers/globalContextProvider";
+import useTheme from "~/context/globalContext";
 
 export default function NotificationModal() {
   const { toasts, setToasts, theme } = useTheme();

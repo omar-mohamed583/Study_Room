@@ -13,9 +13,10 @@ const queryClient = new QueryClient();
 
 import type { Route } from "./+types/root";
 import "./app.css";
-import ThemeContextProvider from "./components/providers/themeContextprovider";
+import GlobalContextProvider from "./components/providers/globalContextProvider";
 import { AuthProvider } from "./components/providers/authProvider";
 import StudyDataProvider from "./components/providers/studyDataProvider";
+import GlobalEditorModal from "./components/ui/global/GlobalEditorModal";
 
 export const links: Route.LinksFunction = () => [
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -56,11 +57,12 @@ export default function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
-        <ThemeContextProvider>
+        <GlobalContextProvider>
           <StudyDataProvider>
             <Outlet />
+            <GlobalEditorModal />
           </StudyDataProvider>
-        </ThemeContextProvider>
+        </GlobalContextProvider>
       </AuthProvider>
     </QueryClientProvider>
   );

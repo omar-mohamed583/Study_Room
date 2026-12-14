@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useState, type ReactNode } from "react";
 import { useLocation } from "react-router";
-import { ThemeContext } from "~/context/themeContext";
+import { GlobalContext } from "~/context/globalContext";
 import { useLocalStorage } from "~/hooks/useLocalStorage";
 import type CustomContextType from "~/types/customContextType";
 import type {
@@ -9,8 +9,20 @@ import type {
   ToastInput,
   ToastAction,
 } from "~/types/customContextType";
+import type { Exam } from "~/types/examType";
+import type { StudySession } from "~/types/studySessions";
+import type { Subject } from "~/types/subjectTypes";
+import type { Task } from "~/types/taskType";
 
 type Theme = "light" | "dark";
+
+export type ModalTypes = {
+  open: boolean;
+  title: string;
+  onClose: () => void;
+  type: "session" | "task" | "subject" | "exam" | "timer";
+  state: Task | Subject | StudySession | Exam | null;
+};
 
 export const getIcon = (name: "fail" | "success" | "alert" = "alert") => {
   switch (name) {
@@ -95,7 +107,7 @@ export const getIcon = (name: "fail" | "success" | "alert" = "alert") => {
   }
 };
 
-export default function ThemeContextProvider({
+export default function GlobalContextProvider({
   children,
 }: {
   children: ReactNode;
@@ -163,8 +175,16 @@ export default function ThemeContextProvider({
       );
   }, [theme]);
 
+  const [modal, setModal] = useState<ModalTypes>({
+    onClose: () => null,
+    title: "",
+    type: "task",
+    open: false,
+    state: null,
+  });
+
   return (
-    <ThemeContext
+    <GlobalContext
       value={{
         loading,
         setLoading,
@@ -176,12 +196,14 @@ export default function ThemeContextProvider({
         setToasts,
         setToast,
         showToast,
+        modal,
+        setModal,
         setShowToast,
         selectEventValue,
         setSelectEventValue,
       }}
     >
       {children}
-    </ThemeContext>
+    </GlobalContext>
   );
 }

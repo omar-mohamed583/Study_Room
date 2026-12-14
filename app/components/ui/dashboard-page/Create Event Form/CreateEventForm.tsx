@@ -1,26 +1,50 @@
-import { useId } from "react";
+import { useId, useMemo } from "react";
 import { Loader2 } from "lucide-react";
 import useStudyData from "~/context/studyDataContext";
-import useTheme from "~/context/themeContext";
+import useTheme from "~/context/globalContext";
 import NotificationModal from "../../global/NotificationModal";
 import { EVENT_FORM_CONFIGS, type EventFormType } from "./eventFormConfigs";
 import { FormField } from "./EventFormField";
-import { useEventForm } from "./useEventForm";
+import { useEventForm, type FormValues } from "./useEventForm";
 
 const borderClass = "border-[hsl(from_var(--text-primary)_h_s_l_/.2)]";
 
 export default function CreateEventForm({
   type,
+  initialValues,
+  recordId,
+  onSaved,
+  transformPayload,
 }: {
   type: EventFormType;
+  initialValues?: FormValues;
+  recordId?: string;
+  onSaved?: () => void;
+  transformPayload?: (payload: unknown) => unknown;
 }) {
-  const config = EVENT_FORM_CONFIGS[type];
+  const baseConfig = EVENT_FORM_CONFIGS[type];
+  const config = useMemo(() => {
+    if (!recordId) return baseConfig;
+    const noun = baseConfig.noun;
+    const capitalizedNoun = `${noun[0].toUpperCase()}${noun.slice(1)}`;
+    return {
+      ...baseConfig,
+      title: `Edit ${capitalizedNoun}`,
+      submitLabel: `Save ${noun}`,
+      toastTitle: `${capitalizedNoun} Updated`,
+    };
+  }, [baseConfig, recordId]);
   const uid = useId();
   const { theme } = useTheme();
   const {
     subjects: { data: subjects },
   } = useStudyData();
-  const form = useEventForm(config);
+  const form = useEventForm(config, {
+    initialValues,
+    recordId,
+    onSuccess: onSaved,
+    transformPayload,
+  });
 
   const subjectOptions = (subjects ?? []).map((subject) => ({
     value: subject.documentId,

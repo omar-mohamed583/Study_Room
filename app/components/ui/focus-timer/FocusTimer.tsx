@@ -1,4 +1,4 @@
-import useTheme from "~/context/themeContext";
+import useTheme from "~/context/globalContext";
 import JellyRadio from "./JellyRadio";
 import {
   memo,

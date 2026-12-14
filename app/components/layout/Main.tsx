@@ -336,7 +336,7 @@ export default function DefaultMain() {
             alignContentBetween
           >
             <div className="px-3">
-              <h2 className="font-bold text-3xl text-white leading-[normal] text-center">
+              <h2 className="font-bold text-4xl text-white leading-[normal] text-center">
                 {now < 20 && now > 5 ? "Have A Good Day" : "Welcome Night Owl"}
                 <br></br>
                 <Suspense
