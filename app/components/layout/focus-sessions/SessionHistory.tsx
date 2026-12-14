@@ -13,6 +13,11 @@ import { AlertIcon, InboxIcon } from "./icons";
 import SectionCard from "./SectionCard";
 import SessionTypeFilter from "./SessionTypeFilter";
 import { FILTER_OPTIONS, SESSION_TYPE_META } from "./SessionTypeMeta";
+import useTheme from "~/context/globalContext";
+import {
+  activateTableRowOnKeyDown,
+  openTableRowEditor,
+} from "~/components/utils/tableRowEditor";
 
 const ROWS_PER_STEP = 10;
 const COLUMNS = [
@@ -184,13 +189,21 @@ export default function SessionHistory({
 }
 
 function SessionRow({ session }: { session: StudySession }) {
+  const { setModal } = useTheme();
   const kind = normalizeSessionKind(session);
   const meta = kind ? SESSION_TYPE_META[kind] : undefined;
   const event = getSessionEvent(session);
+  const openEditor = () => openTableRowEditor(setModal, "session", session);
 
   return (
     <Suspense>
-      <tr className="hover:bg-muted/50">
+      <tr
+        tabIndex={0}
+        aria-label={`Edit study session for ${event.name ?? "unlinked event"}`}
+        onClick={openEditor}
+        onKeyDown={(event) => activateTableRowOnKeyDown(event, openEditor)}
+        className="cursor-pointer hover:bg-muted/50 focus-visible:outline-2 focus-visible:outline-(--accent-100)"
+      >
         <td className="px-4 py-3 whitespace-nowrap">
           <span
             className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium ${meta?.badge}`}

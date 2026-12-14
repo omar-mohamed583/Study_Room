@@ -175,9 +175,9 @@ export function useEventForm(
       apiFetch(
         `${config.endpoint}${options.recordId ? `/${encodeURIComponent(options.recordId)}` : ""}`,
         {
-        method: options.recordId ? "PUT" : "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ data: payload }),
+          method: options.recordId ? "PUT" : "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ data: payload }),
         },
       ),
 

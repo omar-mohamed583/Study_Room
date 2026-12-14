@@ -11,6 +11,8 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import useTheme from "~/context/globalContext";
+import ModalContent from "./ModalContent";
 
 const EASE = [0.23, 1, 0.32, 1] as const;
 
@@ -458,5 +460,28 @@ export function Modal({
       ) : null}
     </AnimatePresence>,
     target,
+  );
+}
+
+export function GlobalEditorModal() {
+  const { modal } = useTheme();
+
+  return (
+    <Modal
+      open={modal.open}
+      title={modal.title}
+      onClose={modal.onClose}
+      maxWidth={560}
+      maxHeight="min(88vh, 760px)"
+    >
+      {modal.state && modal.type !== "timer" ? (
+        <ModalContent
+          key={`${modal.type}-${("documentId" in modal.state ? modal.state.documentId : undefined) ?? modal.state.id}`}
+          type={modal.type}
+          state={modal.state}
+          onClose={modal.onClose}
+        />
+      ) : null}
+    </Modal>
   );
 }

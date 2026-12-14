@@ -26,7 +26,7 @@ export default function CreateEventForm({
   const config = useMemo(() => {
     if (!recordId) return baseConfig;
     const noun = baseConfig.noun;
-    const capitalizedNoun = `${noun[0].toUpperCase()}${noun.slice(1)}`;
+    const capitalizedNoun = `${noun.charAt(0).toUpperCase()}${noun.slice(1)}`;
     return {
       ...baseConfig,
       title: `Edit ${capitalizedNoun}`,

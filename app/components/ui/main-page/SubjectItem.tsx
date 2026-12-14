@@ -1,7 +1,12 @@
 import { Link } from "react-router";
 import type { Subject } from "~/types/subjectTypes";
+import useTheme from "~/context/globalContext";
 import EmptyState from "../global/EmptyState";
 import type { Task } from "~/types/taskType";
+import {
+  activateTableRowOnKeyDown,
+  openTableRowEditor,
+} from "~/components/utils/tableRowEditor";
 
 export default function SubjectItems({
   subjects,
@@ -10,6 +15,7 @@ export default function SubjectItems({
   subjects: Subject[];
   tasks: Task[];
 }) {
+  const { setModal } = useTheme();
   if (!subjects.length)
     return (
       <EmptyState
@@ -76,10 +82,17 @@ export default function SubjectItems({
             }, 0);
           const focusHours = Math.floor(focusSeconds / 3600);
           const focusMinutes = Math.floor((focusSeconds % 3600) / 60);
+          const openEditor = () => openTableRowEditor(setModal, "subject", subject);
 
           return (
             <tr
-              className="*:p-2"
+              tabIndex={0}
+              aria-label={`Edit subject ${subject.name}`}
+              onClick={openEditor}
+              onKeyDown={(event) =>
+                activateTableRowOnKeyDown(event, openEditor)
+              }
+              className="*:p-2 cursor-pointer focus-visible:outline-2 focus-visible:outline-(--accent-100)"
               key={subject.documentId}
             >
               <td className="grid p-1">
@@ -112,6 +125,7 @@ export default function SubjectItems({
                 <Link
                   aria-label={`Open ${subject.name}`}
                   to={`/subject/${subject.documentId}`}
+                  onClick={(event) => event.stopPropagation()}
                   className="grid size-9 place-items-center rounded-lg hover:bg-zinc-400/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--accent-100)"
                 >
                   <svg

@@ -16,7 +16,7 @@ import "./app.css";
 import GlobalContextProvider from "./components/providers/globalContextProvider";
 import { AuthProvider } from "./components/providers/authProvider";
 import StudyDataProvider from "./components/providers/studyDataProvider";
-import GlobalEditorModal from "./components/ui/global/GlobalEditorModal";
+import { GlobalEditorModal } from "./components/ui/global/modal";
 
 export const links: Route.LinksFunction = () => [
   { rel: "preconnect", href: "https://fonts.googleapis.com" },

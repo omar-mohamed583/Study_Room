@@ -1,6 +1,11 @@
 import { useCallback, useMemo } from "react";
 import useStudyData from "~/context/studyDataContext";
+import useTheme from "~/context/globalContext";
 import type { Exam } from "~/types/examType";
+import {
+  activateTableRowOnKeyDown,
+  openTableRowEditor,
+} from "~/components/utils/tableRowEditor";
 import {
   dayDiff,
   formatDate,
@@ -419,13 +424,21 @@ const STATUS_STYLES: Record<ExamStatus, { label: string; badge: string }> = {
 };
 
 function ExamTableRow({ row }: { row: ExamRow }) {
+  const { setModal } = useTheme();
   const { exam, date, status, topicsDone, topicsTotal, minutes } = row;
   const showTime = !exam.calendarAllDay;
   const style = STATUS_STYLES[status];
   const subjects = exam.subject ?? [];
+  const openEditor = () => openTableRowEditor(setModal, "exam", exam);
 
   return (
-    <tr className="transition-colors in-[body.dark]:hover:bg-zinc-400/15">
+    <tr
+      tabIndex={0}
+      aria-label={`Edit exam ${exam.title}`}
+      onClick={openEditor}
+      onKeyDown={(event) => activateTableRowOnKeyDown(event, openEditor)}
+      className="cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-(--accent-100) in-[body.dark]:hover:bg-zinc-400/15"
+    >
       <td className={`${TD} font-medium`}>
         <span className="line-clamp-2">{exam.title}</span>
       </td>

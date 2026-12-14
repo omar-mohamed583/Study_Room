@@ -1,8 +1,13 @@
 import { useCallback, useMemo } from "react";
 import useStudyData from "~/context/studyDataContext";
+import useTheme from "~/context/globalContext";
 import type { Exam } from "~/types/examType";
 import type { Subject } from "~/types/subjectTypes";
 import type { Task } from "~/types/taskType";
+import {
+  activateTableRowOnKeyDown,
+  openTableRowEditor,
+} from "~/components/utils/tableRowEditor";
 import {
   LOCALE,
   dayDiff,
@@ -443,6 +448,7 @@ function matchesFilters(row: SubjectRow, f: Filters): boolean {
 /* -------------------------------------------------------------------------- */
 
 function SubjectTableRow({ row }: { row: SubjectRow }) {
+  const { setModal } = useTheme();
   const {
     subject,
     tasksTotal,
@@ -453,9 +459,16 @@ function SubjectTableRow({ row }: { row: SubjectRow }) {
     weekMinutes,
     lastStudied,
   } = row;
+  const openEditor = () => openTableRowEditor(setModal, "subject", subject);
 
   return (
-    <tr className="transition-colors in-[body.dark]:hover:bg-zinc-400/15">
+    <tr
+      tabIndex={0}
+      aria-label={`Edit subject ${subject.name}`}
+      onClick={openEditor}
+      onKeyDown={(event) => activateTableRowOnKeyDown(event, openEditor)}
+      className="cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-(--accent-100) in-[body.dark]:hover:bg-zinc-400/15"
+    >
       <td className={`${TD} font-medium`}>
         <SubjectCell subject={subject} />
       </td>

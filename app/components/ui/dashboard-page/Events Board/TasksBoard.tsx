@@ -1,6 +1,11 @@
 import { useCallback, useMemo } from "react";
 import useStudyData from "~/context/studyDataContext";
+import useTheme from "~/context/globalContext";
 import type { Task } from "~/types/taskType";
+import {
+  activateTableRowOnKeyDown,
+  openTableRowEditor,
+} from "~/components/utils/tableRowEditor";
 import {
   dayDiff,
   formatDate,
@@ -324,12 +329,20 @@ const STATUS_STYLES: Record<TaskStatus, { label: string; badge: string }> = {
 };
 
 function TaskRow({ task }: { task: Task }) {
+  const { setModal } = useTheme();
   const status = getTaskStatus(task);
   const due = parseDate(task.dueDate);
   const showTime = !task.calendarAllDay;
+  const openEditor = () => openTableRowEditor(setModal, "task", task);
 
   return (
-    <tr className="transition-colors in-[body.dark]:hover:bg-zinc-400/15">
+    <tr
+      tabIndex={0}
+      aria-label={`Edit task ${task.title}`}
+      onClick={openEditor}
+      onKeyDown={(event) => activateTableRowOnKeyDown(event, openEditor)}
+      className="cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-(--accent-100) in-[body.dark]:hover:bg-zinc-400/15"
+    >
       <td
         className={`${TD} font-medium ${
           task.completed ? "text-muted-foreground line-through" : ""
