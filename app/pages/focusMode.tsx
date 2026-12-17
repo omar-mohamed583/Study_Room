@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef } from "react";
 import FocusTimer from "~/components/ui/focus-timer/FocusTimer";
-import useTheme from "~/context/globalContext";
+import useGlobalContext from "~/context/globalContext";
 import video from "../assets/nature.mp4";
 import image from "../assets/nature.webp";
 import { createPortal } from "react-dom";
@@ -33,7 +33,7 @@ export const meta: MetaFunction = () => [
 export default function focusMode() {
   if (!window.matchMedia("(pointer: fine)").matches)
     return <DesktopNotice page="Focus Mode" />;
-  const { theme, setTheme } = useTheme();
+  const { theme, setTheme } = useGlobalContext();
 
   useLayoutEffect(() => {
     setTheme("dark");

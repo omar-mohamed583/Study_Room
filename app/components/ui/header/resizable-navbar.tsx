@@ -141,7 +141,7 @@ export const NavItems = ({
               "relative shrink-0 rounded-full px-2.5 py-2 transition-colors duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--text-primary) xl:px-3.5",
               isActive
                 ? "text-(--text-primary)"
-                : "text-(--pale-text) hover:text-(--text-primary)",
+                : "text-(--text-secondary) hover:text-(--text-primary)",
             )}
           >
             {highlighted === idx && (

@@ -1,4 +1,4 @@
-import useTheme from "~/context/globalContext";
+import useGlobalContext from "~/context/globalContext";
 import JellyRadio from "./JellyRadio";
 import {
   memo,
@@ -70,9 +70,9 @@ export default function FocusTimer({
       }),
   });
 
-  const { selectEventValue } = useTheme();
+  const { selectEventValue } = useGlobalContext();
 
-  const { timerStates, setTimerStates, setToast, setShowToast } = useTheme();
+  const { timerStates, setTimerStates, setToast, setShowToast } = useGlobalContext();
 
   let minutes = Math.trunc(
     (timerStates[TIMER_MODES[timerStates.timerMode]] -
@@ -419,7 +419,7 @@ function TimerRing({
   trackColor = "rgba(161, 161, 170, 0.35)",
   className = "absolute -inset-10 size-full",
 }: TimerRingProps) {
-  const { timerStates } = useTheme();
+  const { timerStates } = useGlobalContext();
 
   const progress =
     1 -

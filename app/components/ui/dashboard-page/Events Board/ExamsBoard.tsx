@@ -1,6 +1,6 @@
 import { useCallback, useMemo } from "react";
 import useStudyData from "~/context/studyDataContext";
-import useTheme from "~/context/globalContext";
+import useGlobalContext from "~/context/globalContext";
 import type { Exam } from "~/types/examType";
 import {
   activateTableRowOnKeyDown,
@@ -424,7 +424,7 @@ const STATUS_STYLES: Record<ExamStatus, { label: string; badge: string }> = {
 };
 
 function ExamTableRow({ row }: { row: ExamRow }) {
-  const { setModal } = useTheme();
+  const { setModal } = useGlobalContext();
   const { exam, date, status, topicsDone, topicsTotal, minutes } = row;
   const showTime = !exam.calendarAllDay;
   const style = STATUS_STYLES[status];

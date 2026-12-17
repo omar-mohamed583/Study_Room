@@ -1,7 +1,7 @@
 import { useId, useMemo } from "react";
 import { Loader2 } from "lucide-react";
 import useStudyData from "~/context/studyDataContext";
-import useTheme from "~/context/globalContext";
+import useGlobalContext from "~/context/globalContext";
 import NotificationModal from "../../global/NotificationModal";
 import { EVENT_FORM_CONFIGS, type EventFormType } from "./eventFormConfigs";
 import { FormField } from "./EventFormField";
@@ -35,7 +35,7 @@ export default function CreateEventForm({
     };
   }, [baseConfig, recordId]);
   const uid = useId();
-  const { theme } = useTheme();
+  const { theme } = useGlobalContext();
   const {
     subjects: { data: subjects },
   } = useStudyData();
@@ -59,9 +59,11 @@ export default function CreateEventForm({
         onSubmit={form.onSubmit}
         className="flex min-h-0 flex-1 flex-col gap-3 backdrop-blur-[6px]"
       >
-        <h2 className="font-heading text-[14px] leading-[normal] tracking-[-0.01em]">
-          {config.title}
-        </h2>
+        {!recordId && (
+          <h2 className="font-heading text-[14px] leading-[normal] tracking-[-0.01em]">
+            {config.title}
+          </h2>
+        )}
 
         <div className="scrollbar-hide grid min-h-0 flex-1 content-start gap-4 overflow-y-auto p-1">
           {config.fields.map((field) => (

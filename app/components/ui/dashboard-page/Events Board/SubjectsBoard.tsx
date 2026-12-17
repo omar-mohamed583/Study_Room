@@ -1,6 +1,6 @@
 import { useCallback, useMemo } from "react";
 import useStudyData from "~/context/studyDataContext";
-import useTheme from "~/context/globalContext";
+import useGlobalContext from "~/context/globalContext";
 import type { Exam } from "~/types/examType";
 import type { Subject } from "~/types/subjectTypes";
 import type { Task } from "~/types/taskType";
@@ -448,7 +448,7 @@ function matchesFilters(row: SubjectRow, f: Filters): boolean {
 /* -------------------------------------------------------------------------- */
 
 function SubjectTableRow({ row }: { row: SubjectRow }) {
-  const { setModal } = useTheme();
+  const { setModal } = useGlobalContext();
   const {
     subject,
     tasksTotal,

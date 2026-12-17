@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import type { Subject } from "~/types/subjectTypes";
-import useTheme from "~/context/globalContext";
+import useGlobalContext from "~/context/globalContext";
 import EmptyState from "../global/EmptyState";
 import type { Task } from "~/types/taskType";
 import {
@@ -15,7 +15,7 @@ export default function SubjectItems({
   subjects: Subject[];
   tasks: Task[];
 }) {
-  const { setModal } = useTheme();
+  const { setModal } = useGlobalContext();
   if (!subjects.length)
     return (
       <EmptyState

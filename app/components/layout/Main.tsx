@@ -1,4 +1,4 @@
-import { memo, Suspense, useRef } from "react";
+import { memo, Suspense, useRef, useState } from "react";
 import {
   Link,
   redirect,
@@ -30,6 +30,8 @@ import { ensureSession } from "~/auth/session";
 import { lazy } from "react";
 import type { Subject } from "~/types/subjectTypes";
 import RingChartComp from "../ui/main-page/RingChart";
+import type { Task } from "~/types/taskType";
+import DeletionDrawer from "../../../components/kokonutui/deletion-drawer";
 
 export const links: LinksFunction = () => [
   {
@@ -264,6 +266,20 @@ export default function DefaultMain() {
     },
   ];
 
+  const [drawer, setDrawer] = useState<
+    | { open: boolean; delete: () => void; description: string; title: string }
+    | undefined
+  >();
+
+  const toggleDrawer = (data: Task, afterDeleting: () => void) => {
+    setDrawer({
+      delete: afterDeleting,
+      description: `You are about to delete Task ${data.title}`,
+      open: true,
+      title: `Delete ${data.title} Task`,
+    });
+  };
+
   return (
     <>
       <Header />
@@ -311,6 +327,7 @@ export default function DefaultMain() {
                 <TaskItem
                   key={task.documentId}
                   task={task}
+                  toggleDrawer={toggleDrawer}
                 />
               ))}
           </DefaultMainSection>
@@ -533,6 +550,14 @@ export default function DefaultMain() {
         </section>
       </main>
 
+      <DeletionDrawer
+        confirmLabel="Delete"
+        open={drawer?.open}
+        description={drawer?.description}
+        onConfirm={() => drawer?.delete()}
+        title={drawer?.title}
+        onOpenChange={() => setDrawer(undefined)}
+      />
       <Footer />
     </>
   );

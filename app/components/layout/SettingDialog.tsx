@@ -7,7 +7,7 @@ import {
 } from "react";
 import DialogPanel, { Icon } from "../ui/global/DialogPanel";
 import SettingsContentSkeleton from "../skeleton/SettingDialogSkeleton";
-import useTheme from "~/context/globalContext";
+import useGlobalContext from "~/context/globalContext";
 
 export type Preferences = {
   weeklyGoalHours: number;
@@ -192,7 +192,7 @@ export default function SettingsContent({
   if (!Object.values(preferences ?? {}).length)
     return <SettingsContentSkeleton />;
 
-  const { theme, setTheme, timerStates, setTimerStates } = useTheme();
+  const { theme, setTheme, timerStates, setTimerStates } = useGlobalContext();
   const DEFAULT_PREFERENCES: Preferences = {
     weeklyGoalHours: preferences?.weeklyGoalHours ?? 10,
     sessionMinutes: preferences?.sessionMinutes ?? 25,

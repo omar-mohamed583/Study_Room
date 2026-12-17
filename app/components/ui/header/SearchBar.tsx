@@ -9,7 +9,7 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import useStudyData from "~/context/studyDataContext";
-import useTheme from "~/context/globalContext";
+import useGlobalContext from "~/context/globalContext";
 
 type EventType = "task" | "subject" | "exam";
 type Filter = EventType | "";
@@ -52,7 +52,7 @@ export default function SearchBar() {
   const {
     selectEventValue: { eventId, name, type },
     setSelectEventValue: setValue,
-  } = useTheme();
+  } = useGlobalContext();
 
   const { tasks, subjects, exams } = useStudyData();
 

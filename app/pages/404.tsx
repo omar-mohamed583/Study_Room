@@ -3,7 +3,7 @@ import type { LinksFunction, MetaFunction } from "react-router";
 import Button from "~/components/ui/global/Button";
 import Particles from "~/components/ui/global/Particles";
 import WarpText from "~/components/ui/global/WarpText";
-import useTheme from "~/context/globalContext";
+import useGlobalContext from "~/context/globalContext";
 import lightLogo from "~/assets/light-logo.svg";
 import darkLogo from "~/assets/dark-logo.svg";
 import Header from "~/components/layout/Header";
@@ -29,7 +29,7 @@ export const meta: MetaFunction = () => [
 ];
 
 export default function NotFound() {
-  const { theme } = useTheme();
+  const { theme } = useGlobalContext();
 
   useLayoutEffect(() => {
     !document.body.classList.contains(theme) &&

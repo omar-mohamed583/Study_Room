@@ -1,6 +1,6 @@
 import { useCallback, useMemo } from "react";
 import useStudyData from "~/context/studyDataContext";
-import useTheme from "~/context/globalContext";
+import useGlobalContext from "~/context/globalContext";
 import type { Task } from "~/types/taskType";
 import {
   activateTableRowOnKeyDown,
@@ -329,7 +329,7 @@ const STATUS_STYLES: Record<TaskStatus, { label: string; badge: string }> = {
 };
 
 function TaskRow({ task }: { task: Task }) {
-  const { setModal } = useTheme();
+  const { setModal } = useGlobalContext();
   const status = getTaskStatus(task);
   const due = parseDate(task.dueDate);
   const showTime = !task.calendarAllDay;

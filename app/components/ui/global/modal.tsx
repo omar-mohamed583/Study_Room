@@ -11,7 +11,7 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import useTheme from "~/context/globalContext";
+import useGlobalContext from "~/context/globalContext";
 import ModalContent from "./ModalContent";
 
 const EASE = [0.23, 1, 0.32, 1] as const;
@@ -464,7 +464,7 @@ export function Modal({
 }
 
 export function GlobalEditorModal() {
-  const { modal } = useTheme();
+  const { modal } = useGlobalContext();
 
   return (
     <Modal

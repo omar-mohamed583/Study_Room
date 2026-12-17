@@ -1,10 +1,10 @@
 import Reactdom from "react-dom";
 import SwipeToast from "./SwipeToast";
 import { getIcon } from "../../providers/globalContextProvider";
-import useTheme from "~/context/globalContext";
+import useGlobalContext from "~/context/globalContext";
 
 export default function NotificationModal() {
-  const { toasts, setToasts, theme } = useTheme();
+  const { toasts, setToasts, theme } = useGlobalContext();
 
   return Reactdom.createPortal(
     <div

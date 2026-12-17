@@ -6,7 +6,7 @@ import Header from "~/components/layout/Header";
 import SideRays from "~/components/SideRays";
 import AreaChartComp from "~/components/ui/global/AreaChart";
 import StatsChart from "~/components/ui/global/StatsChart";
-import useTheme from "~/context/globalContext";
+import useGlobalContext from "~/context/globalContext";
 import Boards, { type BoardType } from "./Events Board/Boards";
 import type { DashboardCharts } from "~/components/utils/dashboardCharts";
 
@@ -48,7 +48,7 @@ export default function DashboardPage({
   form,
   locationSearch,
 }: DashboardProps) {
-  const { theme } = useTheme();
+  const { theme } = useGlobalContext();
 
   return (
     <>

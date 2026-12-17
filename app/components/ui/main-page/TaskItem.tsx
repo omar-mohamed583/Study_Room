@@ -4,13 +4,23 @@ import { Check, Pen, Play } from "lucide-react";
 import { Link, useNavigate } from "react-router";
 import { apiFetch } from "~/api/api";
 import { queryKeys } from "~/api/queryKeys";
-import useTheme from "~/context/globalContext";
+import {
+  activateTableRowOnKeyDown,
+  openTableRowEditor,
+} from "~/components/utils/tableRowEditor";
+import useGlobalContext from "~/context/globalContext";
 import type { Task } from "~/types/taskType";
 
-export default function TaskItem({ task }: { task: Task }) {
+export default function TaskItem({
+  task,
+  toggleDrawer,
+}: {
+  task: Task;
+  toggleDrawer: (data: Task, afterDeleting: () => void) => void;
+}) {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
-  const { setSelectEventValue, setToasts } = useTheme();
+  const { setSelectEventValue, setToasts, setModal } = useGlobalContext();
 
   const taskAction = useMutation({
     mutationFn: (action: "complete" | "delete") =>
@@ -52,31 +62,35 @@ export default function TaskItem({ task }: { task: Task }) {
     navigate("/focus-timer");
   }
 
-  async function deleteTask() {
+  function deleteTask() {
+    const deletingActions = async () => {
+      await taskAction.mutateAsync("delete");
+      if (taskAction.error)
+        setToasts((prev) => [
+          ...prev,
+          {
+            id: crypto.randomUUID(),
+            title: "Failed To Delete",
+            description: `failed to delete task "${task.title}".`,
+            actionBtnText: "See Details",
+            onAction: () => taskAction.error.cause,
+            icon: "fail",
+          },
+        ]);
+
+      setToasts((prev) => [
+        ...prev,
+        {
+          id: crypto.randomUUID(),
+          title: "Task Deletion",
+          description: `task ${task.title} was successfully deleted.`,
+          icon: "success",
+        },
+      ]);
+    };
+
     // confirmation dialog
-
-    await taskAction.mutateAsync("delete");
-    if (taskAction.error) setToasts((prev) => [
-      ...prev,
-      {
-        id: crypto.randomUUID(),
-        title: "Failed To Delete",
-        description: `failed to delete task "${task.title}".`,
-        actionBtnText: "See Details",
-        onAction: () => taskAction.error.cause,
-        icon: "fail",
-      },
-    ]);
-
-    setToasts((prev) => [
-      ...prev,
-      {
-        id: crypto.randomUUID(),
-        title: "Task Deletion",
-        description: `task ${task.title} was successfully deleted.`,
-        icon: "success",
-      },
-    ]);
+    toggleDrawer(task, deletingActions);
   }
 
   async function completeTask() {
@@ -93,9 +107,7 @@ export default function TaskItem({ task }: { task: Task }) {
     ]);
   }
 
-  function editTask() {
-
-  }
+  const editTask = () => openTableRowEditor(setModal, "task", task);
 
   return (
     <article className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b border-(--secondary-gray) p-3 last:border-b-0">
@@ -126,10 +138,14 @@ export default function TaskItem({ task }: { task: Task }) {
           type="button"
           aria-label={`Edit ${task.title}`}
           disabled={taskAction.isPending}
-          onClick={editTask}
+          onKeyDown={(e) => activateTableRowOnKeyDown(e, editTask)}
+          onClick={(e) => editTask()}
           className="grid size-9 place-items-center hover:bg-zinc-400/25 text-amber-600 disabled:opacity-50 dark:text-amber-500"
         >
-          <Pen width={17} height={17} />
+          <Pen
+            width={17}
+            height={17}
+          />
         </button>
         <button
           type="button"
@@ -138,7 +154,10 @@ export default function TaskItem({ task }: { task: Task }) {
           onClick={completeTask}
           className="grid size-9 place-items-center hover:bg-zinc-400/25 text-green-600 disabled:opacity-50 dark:text-green-500"
         >
-          <Check width={17} height={17} />
+          <Check
+            width={17}
+            height={17}
+          />
         </button>
         <button
           type="button"
@@ -147,14 +166,26 @@ export default function TaskItem({ task }: { task: Task }) {
           onClick={deleteTask}
           className="grid size-9 place-items-center text-red-600 transition-colors hover:bg-zinc-400/25 disabled:opacity-50 dark:text-red-400"
         >
-          <Trash01 width={16} height={16} />
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="16"
+            height="16"
+            fill="currentColor"
+            className="bi bi-trash2-fill"
+            viewBox="0 0 16 16"
+          >
+            <path d="M2.037 3.225A.7.7 0 0 1 2 3c0-1.105 2.686-2 6-2s6 .895 6 2a.7.7 0 0 1-.037.225l-1.684 10.104A2 2 0 0 1 10.305 15H5.694a2 2 0 0 1-1.973-1.671zm9.89-.69C10.966 2.214 9.578 2 8 2c-1.58 0-2.968.215-3.926.534-.477.16-.795.327-.975.466.18.14.498.307.975.466C5.032 3.786 6.42 4 8 4s2.967-.215 3.926-.534c.477-.16.795-.327.975-.466-.18-.14-.498-.307-.975-.466z" />
+          </svg>
         </button>
         <button
           type="button"
           onClick={startFocusTimer}
           className="hidden h-9 items-center gap-2 px-3 text-sm font-medium text-white bg-zinc-400 dark:bg-zinc-400/20 hover:bg-(--accent-100) dark:hover:bg-(--accent-100) sm:flex leading-[normal]"
         >
-          <Play width={14} height={14} />
+          <Play
+            width={14}
+            height={14}
+          />
           Start
         </button>
       </div>

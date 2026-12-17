@@ -36,8 +36,10 @@ export function activateTableRowOnKeyDown(
   event: KeyboardEvent<HTMLTableRowElement>,
   activate: () => void,
 ) {
-  if (event.target !== event.currentTarget) return;
-  if (event.key !== "Enter" && event.key !== " ") return;
+  console.log("worked\n")
+  console.table(event);
+  if (event.target !== event.currentTarget) return console.warn("no target");
+  if (event.key !== "Enter" && event.key !== " ") return console.warn("wrong key");
   event.preventDefault();
   activate();
 }

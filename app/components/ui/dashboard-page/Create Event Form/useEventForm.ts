@@ -12,7 +12,7 @@ import {
   type QueryKey,
 } from "@tanstack/react-query";
 import { apiFetch } from "~/api/api";
-import useTheme from "~/context/globalContext";
+import useGlobalContext from "~/context/globalContext";
 import { parseServerErrors } from "~/lib/taskForm";
 import type { FieldDef } from "./EventFormField";
 
@@ -151,7 +151,7 @@ export function useEventForm(
   } = {},
 ) {
   const queryClient = useQueryClient();
-  const { setToasts } = useTheme();
+  const { setToasts } = useGlobalContext();
   const formRef = useRef<HTMLFormElement>(null);
 
   const reducer = useMemo(() => createEventFormReducer(config), [config]);

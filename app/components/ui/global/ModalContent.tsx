@@ -17,7 +17,7 @@ import {
   toLocalInputValue,
   type TaskFormValues,
 } from "~/lib/taskForm";
-import useTheme from "~/context/globalContext";
+import useGlobalContext from "~/context/globalContext";
 import type { Exam } from "~/types/examType";
 import type { StudySession } from "~/types/studySessions";
 import type { Subject } from "~/types/subjectTypes";
@@ -139,7 +139,7 @@ function SessionEditForm({
   onSaved: () => void;
 }) {
   const queryClient = useQueryClient();
-  const { setToasts } = useTheme();
+  const { setToasts } = useGlobalContext();
   const [values, setValues] = useState<SessionValues>(() => ({
     sessionType: session.sessionType ?? "focusTimer",
     duration: String(session.duration ?? 0),

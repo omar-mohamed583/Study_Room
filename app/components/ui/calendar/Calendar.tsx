@@ -5,7 +5,7 @@ import {
 } from "@dayflow/core";
 import "@dayflow/core/dist/styles.components.css";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import useTheme from "~/context/globalContext";
+import useGlobalContext from "~/context/globalContext";
 import { apiFetch } from "~/api/api";
 import { queryKeys } from "~/api/queryKeys";
 import {
@@ -75,7 +75,7 @@ export default function Calendar({
   exams: Exam[];
 }) {
   const client = useQueryClient();
-  const { setToast } = useTheme();
+  const { setToast } = useGlobalContext();
   const defaultCalendarCreationStarted = useRef(false);
   const eventIdentities = useRef(new Map<string, EventIdentity>());
   const temporaryEventIds = useRef(new Set<string>());

@@ -13,7 +13,7 @@ import { AlertIcon, InboxIcon } from "./icons";
 import SectionCard from "./SectionCard";
 import SessionTypeFilter from "./SessionTypeFilter";
 import { FILTER_OPTIONS, SESSION_TYPE_META } from "./SessionTypeMeta";
-import useTheme from "~/context/globalContext";
+import useGlobalContext from "~/context/globalContext";
 import {
   activateTableRowOnKeyDown,
   openTableRowEditor,
@@ -189,7 +189,7 @@ export default function SessionHistory({
 }
 
 function SessionRow({ session }: { session: StudySession }) {
-  const { setModal } = useTheme();
+  const { setModal } = useGlobalContext();
   const kind = normalizeSessionKind(session);
   const meta = kind ? SESSION_TYPE_META[kind] : undefined;
   const event = getSessionEvent(session);

@@ -17,7 +17,7 @@ import {
 } from "lucide-react";
 import { cn } from "~/lib/utils";
 import ShinyText from "../ui/header/ShinyText";
-import useTheme from "~/context/globalContext";
+import useGlobalContext from "~/context/globalContext";
 import { useAuth } from "~/components/providers/authProvider";
 import DialogComp from "../ui/global/Dialog";
 import {
@@ -49,7 +49,7 @@ const PROFILE_BUTTON_CLASS =
   "flex h-9 max-w-56 shrink-0 items-center gap-2 rounded-full border border-[hsl(from_var(--text-primary)_h_s_l_/.12)] bg-[hsl(from_var(--text-primary)_h_s_l_/.06)] px-2.5 text-sm font-medium text-(--text-primary) transition-[background-color,scale] duration-200 hover:bg-[hsl(from_var(--text-primary)_h_s_l_/.1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--text-primary) active:scale-[0.98]";
 
 export default function Header() {
-  const { theme, setTheme } = useTheme();
+  const { theme, setTheme } = useGlobalContext();
   const { user } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
@@ -303,7 +303,7 @@ export default function Header() {
                     "flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--text-primary)",
                     isActive
                       ? "bg-[hsl(from_var(--text-primary)_h_s_l_/.1)] text-(--text-primary)"
-                      : "text-(--pale-text) hover:bg-[hsl(from_var(--text-primary)_h_s_l_/.06)] hover:text-(--text-primary)",
+                      : "text-(--text-secondary) hover:bg-[hsl(from_var(--text-primary)_h_s_l_/.06)] hover:text-(--text-primary)",
                   )}
                 >
                   <Icon
