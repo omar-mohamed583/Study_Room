@@ -11,6 +11,7 @@ import { buildDashboardCharts } from "~/components/utils/dashboardCharts";
 import useStudyData from "~/context/studyDataContext";
 import lightLogo from "../assets/light-logo.svg";
 import darkLogo from "../assets/dark-logo.svg";
+import authMiddleware from "~/auth/authMiddleware";
 
 export const links: LinksFunction = () => [
   {
@@ -65,3 +66,5 @@ export default function Tasks() {
     />
   );
 }
+
+export const clientMiddleware = [authMiddleware];

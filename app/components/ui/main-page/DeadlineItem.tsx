@@ -11,22 +11,23 @@ import {
   getDueStatus,
   pluralize,
 } from "../../utils/deadlines";
+import { MoveDown, MoveUp } from "lucide-react";
 
 const URGENCY_STYLES: Record<Urgency, { tile: string; label: string }> = {
   overdue: {
-    tile: "bg-red-600/70",
+    tile: "bg-rose-500 in-[.dark]:bg-rose-500/80",
     label: "stroke-white",
   },
   today: {
-    tile: "bg-(--accent-200)/70",
+    tile: "bg-(--accent-200) in-[.dark]:bg-(--accent-200)/80",
     label: "stroke-white",
   },
   soon: {
-    tile: "bg-(--accent-300)/70",
+    tile: "bg-(--accent-300) in-[.dark]:bg-(--accent-300)/80",
     label: "stroke-white",
   },
   later: {
-    tile: "bg-zinc-500/70",
+    tile: "bg-zinc-500/80",
     label: "stroke-white",
   },
 };
@@ -66,76 +67,24 @@ export default function DeadlineItem({ deadline }: { deadline: Deadline }) {
   return (
     <Link
       to={href}
-      className="group flex items-center gap-3 px-4 py-3.5 transition-colors hover:bg-(--stripping-color)/40 focus-visible:bg-(--stripping-color)/40 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--accent-100) sm:gap-4 sm:px-5"
+      className="group flex items-center gap-3 px-4 py-3.5 transition-colors duration-300 hover:bg-(--stripping-color)/40 focus-visible:bg-(--stripping-color)/40 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--accent-100) sm:gap-4 sm:px-5 rounded-xl"
     >
-      {/* Kind SVG */}
+      {/* priority SVG */}
       <div
-        className={`grid size-12 shrink-0 place-content-center gap-1 rounded-xl ${urgency.tile} backdrop-blur-2xl`}
+        className={`grid size-12 shrink-0 place-content-center gap-1 rounded-[50%] ${urgency.tile} text-white`}
       >
-        {kind === "task" && (
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="#fff"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="lucide lucide-list-todo preview-icon"
-          >
-            <path d="M13 5h8" /> <path d="M13 12h8" /> <path d="M13 19h8" />{" "}
-            <path d="m3 17 2 2 4-4" />
-            <rect
-              x="3"
-              y="4"
-              width="6"
-              height="6"
-              rx="1"
-            />
-          </svg>
-        )}
-        {kind === "exam" && (
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="#fff"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="lucide lucide-clipboard-list preview-icon"
-          >
-            <rect
-              width="8"
-              height="4"
-              x="8"
-              y="2"
-              rx="1"
-              ry="1"
-            />
-            <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
-            <path d="M12 11h4" /> <path d="M12 16h4" /> <path d="M8 11h.01" />
-            <path d="M8 16h.01" />
-          </svg>
+        {status.urgency === "overdue" || status.urgency === "today" ? (
+          <MoveUp strokeWidth={2} />
+        ) : (
+          <MoveDown strokeWidth={2} />
         )}
       </div>
 
       {/* Subject, title, details */}
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-2">
-          {subject && (
-            <span className="truncate text-(--text-secondary) capitalize tracking-wide [font-size:var(--sm-text)]">
-              {subject}
-            </span>
-          )}
-          <span
-            className={`shrink-0 rounded-full px-1.75 py-[0.155rem] text-[10.5px] font-medium ${kindStyle.badge} items-center leading-[normal]`}
-          >
-            {kindStyle.label}
+          <span className="truncate text-(--text-secondary) capitalize tracking-wide font-medium [font-size:var(--sm-text)]">
+            {subject ? subject : "No subject"}
           </span>
         </div>
 
@@ -143,23 +92,38 @@ export default function DeadlineItem({ deadline }: { deadline: Deadline }) {
           {title}
         </h3>
 
-        <ul className="mt-1 flex flex-wrap gap-x-3 gap-y-0.5 text-(--text-secondary) [font-size:11px]">
+        <ul className="mt-1 flex flex-wrap gap-x-3 gap-y-0.5 text-(--text-secondary) text-[11px] font-">
           <li>
             {kindStyle.timePrefix} {formatTime(date)}
           </li>
-          {duration ? <li>Est. {formatDuration(duration)}</li> : null}
-          {topicsCount ? <li>{pluralize(topicsCount, "topic")}</li> : null}
-          {priority ? (
-            <li className="flex items-center content-center flex-wrap gap-1.5">
-              <span
-                aria-hidden="true"
-                className={`size-2 rounded-full ${PRIORITY_DOT[priority]}`}
-              />
-              <span>
-                <span className="capitalize">{priority}</span> priority
-              </span>
+          <li>{duration ? `Est. ${formatDuration(duration)}` : "Est —"}</li>
+          {kind === "exam" && (
+            <li>
+              {topicsCount ? pluralize(topicsCount, "topic") : "topics —"}
             </li>
-          ) : null}
+          )}
+          {
+            <li className="flex items-center content-center flex-wrap gap-1">
+              {priority ? (
+                <>
+                  <span
+                    aria-hidden="true"
+                    className={`size-2 rounded-full mb-[2px] ${PRIORITY_DOT[priority]}`}
+                  />
+                  <span>
+                    <span className="capitalize">{priority}</span> priority
+                  </span>
+                </>
+              ) : (
+                "no priority"
+              )}
+            </li>
+          }
+          <li
+            className={`shrink-0 rounded-full px-1.75 py-[0.09rem] font- ${kindStyle.badge} items-center leading-[normal]`}
+          >
+            {kindStyle.label}
+          </li>
         </ul>
       </div>
 

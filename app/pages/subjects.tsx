@@ -3,6 +3,7 @@ import DashboardPage from "~/components/ui/dashboard-page/DashboardPage";
 import CreateEventForm from "~/components/ui/dashboard-page/Create Event Form/CreateEventForm";
 import { buildDashboardCharts } from "~/components/utils/dashboardCharts";
 import useStudyData from "~/context/studyDataContext";
+import authMiddleware from "~/auth/authMiddleware";
 
 export default function Subjects() {
   const data = useStudyData();
@@ -26,3 +27,5 @@ export default function Subjects() {
     />
   );
 }
+
+export const clientMiddleware = [authMiddleware];

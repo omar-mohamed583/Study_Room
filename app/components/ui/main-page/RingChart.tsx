@@ -10,8 +10,13 @@ export default function RingChartComp({ subjects }: { subjects: Subject[] }) {
   const formattedData = useMemo(
     () =>
       subjects
-        .map((subj, ind) => getEventsInSubj(subj, ind))
-        .filter((subj) => subj?.label !== ""),
+        .map((subj, ind) => (subj ? getEventsInSubj(subj, ind) : null))
+        ?.filter(
+          (subj) =>
+            subj &&
+            Number.isFinite(subj.value) &&
+            Number.isFinite(subj.maxValue),
+        ),
     [subjects],
   );
 
@@ -20,15 +25,15 @@ export default function RingChartComp({ subjects }: { subjects: Subject[] }) {
   return (
     <RingChart
       data={formattedData}
-      className="h-70 scale-110"
+      className="min-h-70"
     >
       {formattedData.map((item, index) => (
         <Ring
-          key={item?.label}
+          key={item?.label ?? "no Name"}
           index={index}
         />
       ))}
-      <RingCenter defaultLabel="Total Events" formatOptions={{style: "percent"}} />
+      <RingCenter defaultLabel="Total Events" formatOptions={{style: "decimal"}} />
     </RingChart>
   );
 }

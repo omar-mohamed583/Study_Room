@@ -4,6 +4,7 @@ import CreateEventForm from "~/components/ui/dashboard-page/Create Event Form/Cr
 import { useMemo } from "react";
 import useStudyData from "~/context/studyDataContext";
 import { buildDashboardCharts } from "~/components/utils/dashboardCharts";
+import authMiddleware from "~/auth/authMiddleware";
 
 export const meta: MetaFunction = () => [
   {
@@ -37,3 +38,5 @@ export default function Dashboard() {
     />
   );
 }
+
+export const clientMiddleware = [authMiddleware];

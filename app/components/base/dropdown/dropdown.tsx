@@ -215,6 +215,7 @@ const DropdownPopover = (props: DropdownPopoverProps) => {
     <AriaPopover
       placement="bottom right"
       {...props}
+      data-modal-portal=""
       className={(state) =>
         cx(
                     "w-62 origin-(--trigger-anchor-point) overflow-auto rounded-lg bg-popover text-popover-foreground shadow-lg ring-1 ring-border will-change-auto",

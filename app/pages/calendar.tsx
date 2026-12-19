@@ -1,10 +1,8 @@
 import {
-  redirect,
   useNavigate,
   type LinksFunction,
   type MetaFunction,
 } from "react-router";
-import { ensureSession } from "~/auth/session";
 import type { Task } from "~/types/taskType";
 import { DialMenu } from "~/components/ovio/dial-menu/dial-menu";
 import Calendar from "~/components/ui/calendar/Calendar";
@@ -16,6 +14,7 @@ import useGlobalContext from "~/context/globalContext";
 import { useMemo, useTransition } from "react";
 import lightLogo from "~/assets/light-logo.svg";
 import darkLogo from "~/assets/dark-logo.svg";
+import authMiddleware from "~/auth/authMiddleware";
 
 export const links: LinksFunction = () => [
   {
@@ -386,8 +385,3 @@ export default function CalendarPage() {
 }
 
 export const clientMiddleware = [authMiddleware];
-
-async function authMiddleware() {
-  const accessToken = await ensureSession();
-  if (!accessToken) throw redirect("/login");
-}

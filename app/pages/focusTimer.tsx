@@ -10,15 +10,14 @@ import FocusTimerSkeleton from "~/components/skeleton/FocusTimerSkeleton";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ensureSession } from "~/auth/session";
 import {
-  redirect,
   useNavigate,
   type LinksFunction,
   type MetaFunction,
 } from "react-router";
 import Button from "~/components/ui/global/Button";
 import Footer from "~/components/layout/Footer";
+import authMiddleware from "~/auth/authMiddleware";
 
 const FocusTimer = lazy(() => import("~/components/ui/focus-timer/FocusTimer"));
 
@@ -126,8 +125,3 @@ export default function FocusTimerPage() {
 }
 
 export const clientMiddleware = [authMiddleware];
-
-async function authMiddleware() {
-  const accessToken = await ensureSession();
-  if (!accessToken) throw redirect("/login");
-}

@@ -37,7 +37,12 @@ const FOCUSABLE = [
 ].join(",");
 
 function focusableWithin(root: HTMLElement): HTMLElement[] {
-  return Array.from(root.querySelectorAll<HTMLElement>(FOCUSABLE)).filter(
+  const panelItems = Array.from(root.querySelectorAll<HTMLElement>(FOCUSABLE));
+  const portalItems = Array.from(
+    document.querySelectorAll<HTMLElement>(`[data-modal-portal] ${FOCUSABLE}`),
+  );
+
+  return [...panelItems, ...portalItems].filter(
     (el) =>
       el.tabIndex !== -1 &&
       !el.hasAttribute("inert") &&
@@ -102,6 +107,8 @@ export type ModalPanelProps = {
   "aria-labelledby": string;
   tabIndex: -1;
   onKeyDown: (event: React.KeyboardEvent) => void;
+  onPointerDown: (event: React.PointerEvent) => void;
+  onClick: (event: React.MouseEvent) => void;
 };
 
 export type UseModalResult = {
@@ -196,6 +203,8 @@ export function useModal({
       const panel = panelRef.current;
       const node = event.target as Node | null;
       if (!panel || !node || panel.contains(node)) return;
+      const target = node instanceof Element ? node : node.parentElement;
+      if (target?.closest("[data-modal-portal]")) return;
       panel.focus({ preventScroll: true });
     };
     document.addEventListener("focusin", onFocusIn);
@@ -270,6 +279,8 @@ export function useModal({
       "aria-labelledby": titleId,
       tabIndex: -1,
       onKeyDown,
+      onPointerDown: (event) => event.stopPropagation(),
+      onClick: (event) => event.stopPropagation(),
     },
     close,
   };

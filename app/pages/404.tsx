@@ -7,6 +7,7 @@ import useGlobalContext from "~/context/globalContext";
 import lightLogo from "~/assets/light-logo.svg";
 import darkLogo from "~/assets/dark-logo.svg";
 import Header from "~/components/layout/Header";
+import authMiddleware from "~/auth/authMiddleware";
 
 export const links: LinksFunction = () => [
   {
@@ -115,3 +116,5 @@ export default function NotFound() {
     </main>
   );
 }
+
+export const clientMiddleware = [authMiddleware];

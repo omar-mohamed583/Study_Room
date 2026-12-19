@@ -269,6 +269,7 @@ export default function DatePicker({
       ref={rootRef}
       role="dialog"
       aria-label="Pick a date and time"
+      data-modal-portal=""
       style={style}
       className="container-div z-5000000000000 w-72"
     >

@@ -74,7 +74,7 @@ export default function UpcomingDeadlines({
       ) : (
         <ul
           role="list"
-          className="divide-y divide-zinc-400/40 border-t border-zinc-400/40"
+          className="mb-2"
         >
           {visible.map((deadline) => (
             <li key={deadline.key}>

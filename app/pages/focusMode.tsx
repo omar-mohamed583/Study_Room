@@ -9,6 +9,7 @@ import lightLogo from "~/assets/light-logo.svg";
 import darkLogo from "~/assets/dark-logo.svg";
 import Button from "~/components/ui/global/Button";
 import DesktopNotice from "~/components/ui/global/DesktopNotice";
+import authMiddleware from "~/auth/authMiddleware";
 
 export const links: LinksFunction = () => [
   {
@@ -31,13 +32,14 @@ export const meta: MetaFunction = () => [
 ];
 
 export default function focusMode() {
-  if (!window.matchMedia("(pointer: fine)").matches)
-    return <DesktopNotice page="Focus Mode" />;
   const { theme, setTheme } = useGlobalContext();
 
   useLayoutEffect(() => {
     setTheme("dark");
   }, []);
+
+  if (!window.matchMedia("(pointer: fine)").matches)
+    return <DesktopNotice page="Focus Mode" />;
 
   return (
     <>
@@ -102,3 +104,5 @@ function VideoComponent() {
     document.body,
   );
 }
+
+export const clientMiddleware = [authMiddleware];

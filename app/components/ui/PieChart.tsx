@@ -41,7 +41,7 @@ export default function MyPie({ subjects }: MyPieProps) {
         label: subject.name,
         color: getColor(ind),
         value: subject.studySessions.reduce(
-          (acc, v) => acc + +v.duration / 60,
+          (acc, v) => acc + (v.duration ? +v.duration : 0) / 60,
           0,
         ),
       })),

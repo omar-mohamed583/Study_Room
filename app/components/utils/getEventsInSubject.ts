@@ -10,7 +10,7 @@ export default function getEventsInSubj(subject: Subject, ind: number) {
 
   let completionCount = 0;
 
-  const lengths = { tasks: tasks.length ?? 0, exams: exams.length ?? 0 };
+  const lengths = { tasks: tasks?.length ?? 0, exams: exams?.length ?? 0 };
 
   const totalCount = lengths.exams + lengths.tasks;
 
@@ -25,10 +25,12 @@ export default function getEventsInSubj(subject: Subject, ind: number) {
       completionCount++;
   }
 
+  console.log(subject, completionCount, totalCount);
+
   return {
     label: subject.name,
-    value: (completionCount / totalCount) * 100,
-    maxValue: totalCount,
+    value: completionCount ? completionCount : 0,
+    maxValue: totalCount ?? 0,
     color: getColor(ind),
   };
 }

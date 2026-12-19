@@ -32,6 +32,7 @@ import type { Subject } from "~/types/subjectTypes";
 import RingChartComp from "../ui/main-page/RingChart";
 import type { Task } from "~/types/taskType";
 import DeletionDrawer from "../../../components/kokonutui/deletion-drawer";
+import authMiddleware from "~/auth/authMiddleware";
 
 export const links: LinksFunction = () => [
   {
@@ -617,8 +618,3 @@ function DefaultMainSection({
 }
 
 export const clientMiddleware = [authMiddleware];
-
-async function authMiddleware() {
-  const accessToken = await ensureSession();
-  if (!accessToken) throw redirect("/login");
-}
