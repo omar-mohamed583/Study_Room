@@ -64,29 +64,41 @@ export default function TaskItem({
 
   function deleteTask() {
     const deletingActions = async () => {
-      await taskAction.mutateAsync("delete");
-      if (taskAction.error)
+      try {
+        await taskAction.mutateAsync("delete");
+        if (taskAction.error)
+          setToasts((prev) => [
+            ...prev,
+            {
+              id: crypto.randomUUID(),
+              title: "Failed To Delete",
+              description: `failed to delete task "${task.title}".`,
+              actionBtnText: "See Details",
+              onAction: () => taskAction.error.cause,
+              icon: "fail",
+            },
+          ]);
+
         setToasts((prev) => [
           ...prev,
           {
             id: crypto.randomUUID(),
-            title: "Failed To Delete",
-            description: `failed to delete task "${task.title}".`,
-            actionBtnText: "See Details",
-            onAction: () => taskAction.error.cause,
+            title: "Task Deletion",
+            description: `task ${task.title} was successfully deleted.`,
+            icon: "success",
+          },
+        ]);
+      } catch (e) {
+        setToasts((prev) => [
+          ...prev,
+          {
+            title: "Failed To Delete!",
+            description: `Failed to delete ${task.title}, Cause: ${e}`,
+            id: crypto.randomUUID(),
             icon: "fail",
           },
         ]);
-
-      setToasts((prev) => [
-        ...prev,
-        {
-          id: crypto.randomUUID(),
-          title: "Task Deletion",
-          description: `task ${task.title} was successfully deleted.`,
-          icon: "success",
-        },
-      ]);
+      }
     };
 
     // confirmation dialog
@@ -94,17 +106,29 @@ export default function TaskItem({
   }
 
   async function completeTask() {
-    await taskAction.mutateAsync("complete");
+    try {
+      await taskAction.mutateAsync("complete");
 
-    setToasts((prev) => [
-      ...prev,
-      {
-        id: crypto.randomUUID(),
-        title: "Task Completed",
-        description: `task ${task.title} was marked as completed.`,
-        icon: "success",
-      },
-    ]);
+      setToasts((prev) => [
+        ...prev,
+        {
+          id: crypto.randomUUID(),
+          title: "Task Completed",
+          description: `task ${task.title} was marked as completed.`,
+          icon: "success",
+        },
+      ]);
+    } catch (e) {
+      setToasts((prev) => [
+        ...prev,
+        {
+          title: "Failed To Update!",
+          description: `Failed to update ${task.title}, Cause: ${e}`,
+          id: crypto.randomUUID(),
+          icon: "fail",
+        },
+      ]);
+    }
   }
 
   const editTask = () => openTableRowEditor(setModal, "task", task);

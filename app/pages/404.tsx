@@ -12,7 +12,7 @@ import authMiddleware from "~/auth/authMiddleware";
 export const links: LinksFunction = () => [
   {
     rel: "icon",
-    as: "image",
+    type: "image/svg+xml",
     href: window.matchMedia("(prefers-color-scheme: dark)").matches
       ? darkLogo
       : lightLogo,

@@ -17,10 +17,11 @@ export default function getEventsInSubj(subject: Subject, ind: number) {
   const greaterValue = Math.max(lengths.tasks, lengths.exams);
 
   for (let i = 0; i < greaterValue; i++) {
+    if (i < lengths.tasks && tasks[i]?.completed) completionCount++;
+
     if (
-      (i < lengths.tasks && tasks[i]?.completed) ||
-      (i < lengths.exams &&
-        exams[i].exam_topics?.every((topic) => topic?.completed))
+      i < lengths.exams &&
+      exams[i].exam_topics?.every((topic) => topic?.completed)
     )
       completionCount++;
   }

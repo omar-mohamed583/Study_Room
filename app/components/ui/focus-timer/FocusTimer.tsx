@@ -7,18 +7,10 @@ import {
   useEffect,
   useId,
   useMemo,
+  useRef,
 } from "react";
 import Button from "../global/Button";
-
-export const links: LinksFunction = () => [
-  {
-    href: "https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&display=swap",
-    rel: "stylesheet",
-  },
-];
-
 import type { TimerMode } from "~/types/customContextType";
-import type { LinksFunction } from "react-router";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { queryKeys } from "~/api/queryKeys";
 import { apiFetch } from "~/api/api";
@@ -72,81 +64,77 @@ export default function FocusTimer({
 
   const { selectEventValue } = useGlobalContext();
 
-  const { timerStates, setTimerStates, setToast, setShowToast } = useGlobalContext();
+  const { timerStates, setTimerStates, setToast, setShowToast } =
+    useGlobalContext();
 
-  let minutes = Math.trunc(
-    (timerStates[TIMER_MODES[timerStates.timerMode]] -
-      timerStates.currentFocusTimer.currentTime) /
-      60,
-  );
+  const defaultTime = timerStates[TIMER_MODES[timerStates.timerMode]];
+  const { startDate, currentTime } = timerStates.currentFocusTimer;
 
-  let seconds = Math.max(
-    (timerStates[TIMER_MODES[timerStates.timerMode]] -
-      timerStates.currentFocusTimer.currentTime) %
-      60,
-    0,
-  );
+  const minutes = Math.trunc((defaultTime - currentTime) / 60);
+
+  const seconds = Math.max((defaultTime - currentTime) % 60, 0);
 
   const displayMinutes =
     minutes.toString().length > 2
-      ? minutes.toString().slice(0, 2)
+      ? minutes.toString()
       : minutes.toString().padStart(2, "0");
   const timerText = `${displayMinutes}:${seconds.toString().padStart(2, "0")}`;
   const deferredTimerText = useDeferredValue(timerText, "10:00");
 
+  const pauseTime = useRef({ elapsed: 0, milliseconds: 0 });
+
   useEffect(() => {
-    if (
-      timerStates.timerState === "idle" ||
-      timerStates.timerState === "paused"
-    )
+    let finished = false;
+
+    if (timerStates.timerState !== "running") {
+      if (timerStates.timerState === "idle") {
+        pauseTime.current = { elapsed: 0, milliseconds: 0 };
+      } else if (timerStates.timerState === "paused") {
+        pauseTime.current.milliseconds = Date.now();
+      }
       return;
+    }
 
-    const interval = setInterval(() => {
-      const total = timerStates[TIMER_MODES[timerStates.timerMode]];
-      const { currentTime, startDate } = timerStates.currentFocusTimer;
+    pauseTime.current.elapsed += pauseTime.current.milliseconds
+      ? Math.floor(Date.now() - pauseTime.current.milliseconds)
+      : 0;
 
-      if (currentTime < total) {
-        setTimerStates((prev) => ({
-          ...prev,
-          currentFocusTimer: {
-            ...prev.currentFocusTimer,
-            currentTime: prev.currentFocusTimer.currentTime + 1,
-          },
-        }));
-        return;
+    pauseTime.current.milliseconds = 0;
+
+    if (!startDate)
+      return setToast(
+        {
+          description: "An error occurred in dates while starting the timer",
+          title: "Internal Date Error",
+        },
+        "fail",
+      );
+
+    const tick = () => {
+      if (!finished) {
+        const timeTaken = Math.trunc(
+          Math.floor(
+            Date.now() - (startDate.getTime() + pauseTime.current.elapsed),
+          ) / 1000,
+        );
+
+        const remainingTime = defaultTime * 1000 - timeTaken * 1000;
+
+        if (remainingTime > 0) {
+          setTimerStates((prev) => ({
+            ...prev,
+            currentFocusTimer: {
+              ...prev.currentFocusTimer,
+              currentTime: Math.trunc(timeTaken),
+            },
+          }));
+
+          return;
+        }
       }
 
       // Finish Timer
-
-      const startedAt = startDate
-        ? new Date(startDate)
-        : new Date(Date.now() - currentTime * 1000);
-
-      mutateTimer({
-        startedAt: startedAt.toISOString(),
-        duration: currentTime,
-        sessionType:
-          timerStates.timerMode === "focus"
-            ? "focusTimer"
-            : timerStates.timerMode === "long break"
-              ? "longBreak"
-              : "shortBreak",
-        endedAt: new Date(
-          startedAt.getTime() + currentTime * 1000,
-        ).toISOString(),
-        task:
-          selectEventValue.type === "task"
-            ? selectEventValue.eventId
-            : undefined,
-        subject:
-          selectEventValue.type === "subject"
-            ? selectEventValue.eventId
-            : undefined,
-        exam:
-          selectEventValue.type === "exam"
-            ? selectEventValue.eventId
-            : undefined,
-      });
+      finished = true;
 
       setTimerStates((prev) => {
         const timerMode = prev.timerMode;
@@ -154,18 +142,18 @@ export default function FocusTimer({
           timerMode === "focus"
             ? {
                 ...prev.currentFocusTimer,
-                takenFocusTime: currentTime,
+                takenFocusTime: defaultTime,
                 currentTime: 0,
               }
             : timerMode === "short break"
               ? {
                   ...prev.currentFocusTimer,
-                  takenShortBreakTime: currentTime,
+                  takenShortBreakTime: defaultTime,
                   currentTime: 0,
                 }
               : {
                   ...prev.currentFocusTimer,
-                  takenLongBreakTime: currentTime,
+                  takenLongBreakTime: defaultTime,
                   currentTime: 0,
                 };
 
@@ -183,14 +171,44 @@ export default function FocusTimer({
           timerState: "idle",
         };
       });
-    }, 1000);
+
+      const startedAt = startDate
+        ? new Date(startDate)
+        : new Date(Date.now() - defaultTime * 1000);
+
+      mutateTimer({
+        startedAt: startedAt.toISOString(),
+        duration: defaultTime,
+        sessionType:
+          timerStates.timerMode === "focus"
+            ? "focusTimer"
+            : timerStates.timerMode === "long break"
+              ? "longBreak"
+              : "shortBreak",
+        endedAt: new Date(
+          startedAt.getTime() + defaultTime * 1000,
+        ).toISOString(),
+        task:
+          selectEventValue.type === "task"
+            ? selectEventValue.eventId
+            : undefined,
+        subject:
+          selectEventValue.type === "subject"
+            ? selectEventValue.eventId
+            : undefined,
+        exam:
+          selectEventValue.type === "exam"
+            ? selectEventValue.eventId
+            : undefined,
+      });
+    };
+
+    tick();
+
+    const interval = setInterval(tick, 250);
 
     return () => clearInterval(interval);
-  }, [
-    timerStates.timerMode,
-    timerStates.timerState,
-    timerStates.currentFocusTimer.currentTime,
-  ]);
+  }, [timerStates.timerMode, timerStates.timerState]);
 
   const jellyRadioDefaultVal = useMemo(
     () =>
@@ -268,17 +286,17 @@ export default function FocusTimer({
                 timerStates.timerState === "paused"
               }
               onClick={() => {
-                startTransition(() => {
-                  setTimerStates((prev) => ({
-                    ...prev,
-                    timerState:
-                      prev.timerState === "running" ? "paused" : "running",
-                    currentFocusTimer: {
-                      ...prev.currentFocusTimer,
-                      startDate: prev.currentFocusTimer.startDate ?? new Date(),
-                    },
-                  }));
+                setTimerStates((prev) => ({
+                  ...prev,
+                  timerState:
+                    prev.timerState === "running" ? "paused" : "running",
+                  currentFocusTimer: {
+                    ...prev.currentFocusTimer,
+                    startDate: prev.currentFocusTimer.startDate ?? new Date(),
+                  },
+                }));
 
+                startTransition(() => {
                   setToast(
                     {
                       title: `Timer ${timerStates.timerState !== "running" ? "started" : "paused"}`,

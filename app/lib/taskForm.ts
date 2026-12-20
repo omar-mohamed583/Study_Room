@@ -95,6 +95,7 @@ export function toLocalInputValue(date: Date, withTime: boolean): string {
 export function validateTask(
   v: TaskFormValues,
   now: Date = new Date(),
+  allowPastDueDate = false,
 ): TaskFormErrors {
   const errors: TaskFormErrors = {};
   const L = TASK_LIMITS;
@@ -113,7 +114,7 @@ export function validateTask(
   if (v.dueDate) {
     const due = parseDueDate(v.dueDate, v.calendarAllDay);
     if (!due) errors.dueDate = "Enter a valid due date.";
-    else if (due.getTime() < now.getTime())
+    else if (!allowPastDueDate && due.getTime() < now.getTime())
       errors.dueDate = v.calendarAllDay
         ? "Due date can't be before today."
         : "Due date and time can't be in the past.";

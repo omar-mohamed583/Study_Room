@@ -18,7 +18,7 @@ import darkLogo from "~/assets/dark-logo.svg";
 export const links: LinksFunction = () => [
   {
     rel: "icon",
-    as: "image",
+    type: "image/svg+xml",
     href: window.matchMedia("(prefers-color-scheme: dark)").matches
       ? darkLogo
       : lightLogo,
@@ -63,7 +63,7 @@ export default function ForgetPassword() {
     () => [
       {
         title: "Insert Email",
-        id: crypto.randomUUID(),
+        id: "section-1",
         content: (
           <div
             className="grid gap-6"
@@ -85,7 +85,7 @@ export default function ForgetPassword() {
       },
       {
         title: "Enter OTP",
-        id: crypto.randomUUID(),
+        id: "section-2",
         content: (
           <div
             className="grid gap-6"
@@ -107,7 +107,7 @@ export default function ForgetPassword() {
       },
       {
         title: "Reset Password",
-        id: crypto.randomUUID(),
+        id: "section-3",
         content: (
           <div
             className="grid gap-4"
@@ -279,6 +279,7 @@ export default function ForgetPassword() {
 
         setResetPassSuccess(true);
         navigate("/login");
+        return true;
       }
 
       default:

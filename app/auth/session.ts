@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:1337/api";
+const API_URL = import.meta.env.VITE_API_URL;
 
 let accessToken: string | null = null;
 let inFlight: Promise<string | null> | null = null;

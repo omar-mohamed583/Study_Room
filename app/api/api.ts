@@ -1,6 +1,6 @@
 import { getAccessToken, refreshSession } from "~/auth/session";
 
-const API_URL = "http://localhost:1337/api";
+const API_URL = import.meta.env.VITE_API_URL;
 
 export class ApiError extends Error {
   status: number;

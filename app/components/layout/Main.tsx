@@ -182,7 +182,7 @@ export default function DefaultMain() {
       ),
       name: "Set new exam",
       variation: "bg-(--btns-bg) text-black",
-      toLocation: "/exam",
+      toLocation: "/exams",
     },
     {
       svg: (
@@ -582,7 +582,7 @@ function DefaultMainSection({
       )}
     >
       {sectionTitle && (
-        <header className="p-4 grid gap-1.5">
+        <div className="p-4 grid gap-1.5">
           <h2 className="text-xl flex gap-2 items-center leading-[normal] font-extrabold">
             {sectionTitleLogo}
             {sectionTitle}
@@ -590,10 +590,10 @@ function DefaultMainSection({
           <span className="text-sm text-(--text-secondary)">
             {sectionDescription}
           </span>
-        </header>
+        </div>
       )}
 
-      <main
+      <div
         className="overflow-y-auto scrollbar-none p-2"
         style={{
           alignContent: alignContentBetween ? "space-between" : undefined,
@@ -603,7 +603,7 @@ function DefaultMainSection({
         }}
       >
         {children}
-      </main>
+      </div>
 
       {seeMore && (
         <Link

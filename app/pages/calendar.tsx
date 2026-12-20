@@ -19,7 +19,7 @@ import authMiddleware from "~/auth/authMiddleware";
 export const links: LinksFunction = () => [
   {
     rel: "icon",
-    as: "image",
+    type: "image/svg+xml",
     href: window.matchMedia("(prefers-color-scheme: dark)").matches
       ? darkLogo
       : lightLogo,
@@ -70,7 +70,7 @@ export default function CalendarPage() {
           start: allDay ? allDayDate : new Date(end.getTime() - durationMs),
           end: allDay ? allDayDate : end,
           allDay,
-          calendarId: task.calendars[0]?.documentId ?? task.calendars[0]?.id,
+          calendarId: task?.calendars[0]?.documentId ?? task?.calendars[0]?.id,
           description: task.description,
           meta: { entityType: "task" as const, documentId: task.documentId },
         };
@@ -95,7 +95,7 @@ export default function CalendarPage() {
           start: eventStart,
           end,
           allDay,
-          calendarId: exam.calendars[0]?.documentId ?? exam.calendars[0]?.id,
+          calendarId: exam?.calendars[0]?.documentId ?? exam?.calendars[0]?.id,
           description: exam.description,
           meta: { entityType: "exam" as const, documentId: exam.documentId },
         };

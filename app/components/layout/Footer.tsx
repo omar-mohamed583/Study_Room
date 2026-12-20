@@ -10,6 +10,7 @@ export default function Footer() {
       <a
         href="https://www.linkedin.com/in/omar-mohamed-69872731b"
         target="_blank"
+        rel="noopener noreferrer"
         className="inline-block mx-auto sm:mx-0"
       >
         <Signature

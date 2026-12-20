@@ -1,4 +1,4 @@
-import type { Dispatch, ReactNode, SetStateAction } from "react";
+import type { Dispatch, SetStateAction } from "react";
 import type { ModalTypes } from "~/components/providers/globalContextProvider";
 
 export type Theme = "dark" | "light";

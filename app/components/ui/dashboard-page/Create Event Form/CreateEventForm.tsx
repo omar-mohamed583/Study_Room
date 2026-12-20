@@ -29,11 +29,22 @@ export default function CreateEventForm({
     const capitalizedNoun = `${noun.charAt(0).toUpperCase()}${noun.slice(1)}`;
     return {
       ...baseConfig,
+      ...(type === "tasks"
+        ? {
+            validate: (values: FormValues) =>
+              (baseConfig.validate as (values: FormValues, now?: Date, allowPast?: boolean) => FormValues)(
+                values,
+                undefined,
+                values.dueDate === initialValues?.dueDate &&
+                  values.calendarAllDay === initialValues?.calendarAllDay,
+              ),
+          }
+        : {}),
       title: `Edit ${capitalizedNoun}`,
       submitLabel: `Save ${noun}`,
       toastTitle: `${capitalizedNoun} Updated`,
     };
-  }, [baseConfig, recordId]);
+  }, [baseConfig, initialValues, recordId, type]);
   const uid = useId();
   const { theme } = useGlobalContext();
   const {
