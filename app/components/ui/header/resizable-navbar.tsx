@@ -2,7 +2,7 @@
 import { cn } from "~/lib/utils";
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from "motion/react";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 interface NavbarProps {
   children: React.ReactNode;
@@ -204,6 +204,11 @@ export const MobileNavMenu = ({
   onClose,
 }: MobileNavMenuProps) => {
   const menuRef = useRef<HTMLElement>(null);
+
+  useLayoutEffect(() => {
+    if (isOpen) document.body.style.overflowBlock = "hidden";
+    else document.body.style.overflowBlock = "auto";
+  }, [isOpen])
 
   useEffect(() => {
     if (!isOpen) return;
