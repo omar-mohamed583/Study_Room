@@ -258,7 +258,7 @@ const Particles: React.FC<ParticlesProps> = ({
     disableRotation,
     pixelRatio,
   ]);
-
+  return null;
 };
 
 export default Particles;

@@ -1,7 +1,7 @@
 "use client";
 
 import { type ReactNode, useCallback, useMemo } from "react";
-import { clipRevealTransition } from "./animation";
+import { clipRevealTransition } from "~/components/charts/shared/animation";
 import {
   type ChartHoverContextValue,
   defaultScatterColors,

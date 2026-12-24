@@ -132,7 +132,7 @@ interface WarpTextProps {
 
 type TextRenderProps = Required<
   Pick<
-    WarpTextProps
+    WarpTextProps,
     | "text"
     | "color"
     | "fontSize"
@@ -377,7 +377,7 @@ const WarpText = ({
     if (!container || typeof window === "undefined") return undefined;
 
     let renderer: Renderer;
-    let gl: WebGL2RenderingContext;
+    let gl: Renderer["gl"];
     let program: Program;
     let geometry: Triangle;
     let mesh: Mesh;
@@ -411,7 +411,7 @@ const WarpText = ({
         antialias: true,
         dpr: Math.min(window.devicePixelRatio || 1, 2),
       });
-      gl = renderer.gl as WebGL2RenderingContext;
+      gl = renderer.gl;
     } catch (error) {
       console.warn("WarpText: WebGL could not be initialized.", error);
       return undefined;

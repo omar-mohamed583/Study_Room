@@ -11,7 +11,7 @@ import {
   useSpring,
 } from "motion/react";
 import { memo, useEffect, useLayoutEffect, useMemo, useRef } from "react";
-import { arcPath } from "./arc-path";
+import { arcPath } from "~/components/charts/shared/arc-path";
 import { usePieHover, usePieStable } from "./pie-context";
 
 const useIsoLayoutEffect =

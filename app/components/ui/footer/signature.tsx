@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useState } from "react";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import opentype from "opentype.js";
 import { cn } from "~/lib/utils";
 import fontName from "./LastoriaBoldRegular.otf";

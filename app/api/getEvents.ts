@@ -26,7 +26,7 @@ export default function useGetEvents<T = any>({
   const url = endpoint ?? (event ? EVENT_ENDPOINTS[event] : undefined);
 
   return useQuery<any, Error, T>({
-    queryKey: queryKeyForEndpoint(url),
+    queryKey: [queryKeyForEndpoint(url)],
     queryFn: ({ signal }) => {
       if (!url) throw new Error("An event endpoint is required.");
       return apiFetch(url, { ...opt, signal });

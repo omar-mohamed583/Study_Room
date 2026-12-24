@@ -162,7 +162,6 @@ export default function TaskItem({
           type="button"
           aria-label={`Edit ${task.title}`}
           disabled={taskAction.isPending}
-          onKeyDown={(e) => activateTableRowOnKeyDown(e, editTask)}
           onClick={(e) => editTask()}
           className="grid size-9 place-items-center hover:bg-zinc-400/25 text-amber-600 disabled:opacity-50 dark:text-amber-500"
         >

@@ -18,7 +18,7 @@ import {
   useChartPortalContainer,
   useChartStable,
 } from "../chart-context";
-import { formatBandRange, weekdayDateFmt } from "../chart-formatters";
+import { formatBandRange, weekdayDateFmt } from "~/components/charts/shared/chart-formatters";
 import type { IndicatorFadeEdges } from "../indicator-fade";
 import { DateTicker } from "./date-ticker";
 import { TooltipBox, type TooltipBoxProps } from "./tooltip-box";

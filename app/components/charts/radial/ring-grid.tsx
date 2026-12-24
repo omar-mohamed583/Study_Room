@@ -9,13 +9,13 @@ import {
   GRID_SPOKE_SPRING,
   GRID_SPOKE_STAGGER_S,
   gridLabelDelay,
-} from "./animation";
+} from "~/components/charts/shared/animation";
 import {
   isFullArc,
   outsideArcLabelPoint,
   polarToCartesian,
 } from "./arc-geometry";
-import { transitionWithDelay } from "./motion-utils";
+import { transitionWithDelay } from "~/components/charts/shared/motion-utils";
 import { ringCssVars, useRingStable } from "./ring-context";
 
 export interface RingGridProps {

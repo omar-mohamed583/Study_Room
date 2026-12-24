@@ -16,8 +16,8 @@ import {
   useState,
 } from "react";
 import { cn } from "~/lib/utils";
-import { arcPath } from "./arc-path";
-import { ParentSize } from "./chart-parent-size";
+import { arcPath } from "~/components/charts/shared/arc-path";
+import { ParentSize } from "~/components/charts/shared/chart-parent-size";
 import {
   defaultPieColors,
   type PieArcData,

@@ -2,10 +2,10 @@
 
 import { m, useSpring, useTransform } from "motion/react";
 import { memo, useEffect } from "react";
-import { arcPath } from "./arc-path";
+import { arcPath } from "~/components/charts/shared/arc-path";
 import { usePieHover, usePieStable } from "./pie-context";
-import { useEnterComplete } from "./use-enter-complete";
-import { useMountProgress } from "./use-mount-progress";
+import { useEnterComplete } from "~/components/charts/shared/use-enter-complete";
+import { useMountProgress } from "~/components/charts/shared/use-mount-progress";
 
 // Calculate the translation offset for a slice to "pop out" along its radial axis
 function getSliceOffset(

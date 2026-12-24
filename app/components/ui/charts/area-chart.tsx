@@ -17,7 +17,7 @@ import { Area, type AreaProps } from "./area";
 import { AreaValueLabels } from "./area-value-labels";
 import { type LineConfig, type Margin, useStableMargin } from "./chart-context";
 import { ChartLoadingLabel } from "./chart-loading-label";
-import { ParentSize } from "./chart-parent-size";
+import { ParentSize } from "~/components/charts/shared/chart-parent-size";
 import {
   type ChartPhase,
   type ChartStatus,

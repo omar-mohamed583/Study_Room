@@ -14,7 +14,7 @@ import {
   type TooltipData,
 } from "./chart-context";
 import { localPoint } from "./local-point";
-import { useScheduledTooltip } from "./use-scheduled-tooltip";
+import { useScheduledTooltip } from "~/components/charts/shared/use-scheduled-tooltip";
 import { normalizeYAxisId } from "./y-axis-scales";
 
 type ScaleTime = D3ScaleTime<number, number>;

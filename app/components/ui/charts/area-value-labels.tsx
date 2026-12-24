@@ -9,7 +9,7 @@ import {
   resolveSharedAreaValueLabelCount,
 } from "./area-value-label-layout";
 import { chartCssVars, useChartStable } from "./chart-context";
-import { valueLabelFmt } from "./chart-formatters";
+import { valueLabelFmt } from "~/components/charts/shared/chart-formatters";
 import {
   fadeGradientStops,
   resolveFadeSides,

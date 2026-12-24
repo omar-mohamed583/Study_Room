@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "~/lib/utils";
-import { intFmt } from "../chart-formatters";
+import { intFmt } from "~/components/charts/shared/chart-formatters";
 import { useLegendItem } from "./legend-context";
 
 export interface LegendValueProps {

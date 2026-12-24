@@ -16,10 +16,11 @@ import {
   setAccessToken,
 } from "~/auth/session";
 import { AuthContext } from "~/context/authContext";
+import type { AuthResult } from "~/types/authContextType";
 import type { UserType } from "~/types/userType";
 
-const send = (path: string, body: unknown) =>
-  apiFetch(path, { method: "POST", body: JSON.stringify(body) });
+const send = <T,>(path: string, body: unknown) =>
+  apiFetch(path, { method: "POST", body: JSON.stringify(body) }) as Promise<T>;
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const navigate = useNavigate();
@@ -63,7 +64,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, [userQuery.error]);
 
-  function onAuthSuccess(data: { jwt: string; user: unknown }) {
+  function onAuthSuccess(data: { jwt: string; user: UserType }) {
     setAccessToken(data.jwt);
     queryClient.setQueryData(queryKeys.user, data.user);
   }
@@ -73,23 +74,23 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       username: string;
       email: string;
       password: string | number;
-    }) => send("/auth/local/register", v),
+    }) => send<{ jwt: string; user: UserType }>("/auth/local/register", v),
     onSuccess: onAuthSuccess,
   });
 
   const loginMutation = useMutation({
     mutationFn: (v: { identifier: string; password: string }) =>
-      send("/auth/local", v),
+      send<{ jwt: string; user: UserType }>("/auth/local", v),
     onSuccess: onAuthSuccess,
   });
 
   const requestOtpMutation = useMutation({
-    mutationFn: (email: string) => send("/password-otp/send", { email }),
+    mutationFn: (email: string) => send<AuthResult>("/password-otp/send", { email }),
   });
 
   const verifyOtpMutation = useMutation({
     mutationFn: (v: { email: string; otp: string }) =>
-      send("/password-otp/verify", v),
+      send<AuthResult>("/password-otp/verify", v),
   });
 
   const resetPasswordMutation = useMutation({
@@ -97,11 +98,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       resetToken: string;
       password: string;
       passwordConfirmation: string;
-    }) => send("/password-otp/reset-password", v),
+    }) => send<AuthResult>("/password-otp/reset-password", v),
   });
 
   const resendOtpMutation = useMutation({
-    mutationFn: (email: string) => send("/password-otp/resend", { email }),
+    mutationFn: (email: string) => send<AuthResult>("/password-otp/resend", { email }),
   });
 
   const message = (e: unknown) => (e instanceof Error ? e.message : String(e));
@@ -110,23 +111,23 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     username: string,
     email: string,
     password: string | number,
-  ) {
+  ): Promise<AuthResult> {
     try {
       const data = await registerMutation.mutateAsync({
         username,
         email,
         password,
       });
-      return data.user;
+      return { user: data.user };
     } catch (e) {
       return { error: message(e) };
     }
   }
 
-  async function login(identifier: string, password: string) {
+  async function login(identifier: string, password: string): Promise<AuthResult> {
     try {
       const data = await loginMutation.mutateAsync({ identifier, password });
-      return data.user;
+      return { user: data.user };
     } catch (e) {
       return { error: message(e).replace(/identifier/, "email") };
     }

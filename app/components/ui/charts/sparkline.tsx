@@ -23,7 +23,7 @@ import {
   useState,
 } from "react";
 import { cn } from "~/lib/utils";
-import { DEFAULT_ANIMATION_EASING } from "./animation";
+import { DEFAULT_ANIMATION_EASING } from "~/components/charts/shared/animation";
 import { chartCssVars } from "./chart-context";
 import {
   buildSparklineAreaPath,

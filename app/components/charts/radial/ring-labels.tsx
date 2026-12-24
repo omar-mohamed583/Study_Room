@@ -9,8 +9,8 @@ import {
   useRingHover,
   useRingStable,
 } from "./ring-context";
-import { useEnterComplete } from "./use-enter-complete";
-import { useMountProgress } from "./use-mount-progress";
+import { useEnterComplete } from "~/components/charts/shared/use-enter-complete";
+import { useMountProgress } from "~/components/charts/shared/use-mount-progress";
 
 export interface RingLabelsProps {
   /** Label text per ring. Default: `data[index].label` */

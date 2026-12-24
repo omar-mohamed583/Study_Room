@@ -6,12 +6,12 @@ import {
   chartCenterContainerClassName,
   chartCenterLabelClassName,
   chartCenterValueClassName,
-} from "./chart-center-typography";
+} from "~/components/charts/shared/chart-center-typography";
 import {
   ChartStatFlow,
   type ChartStatFlowFormat,
   defaultChartStatFlowFormat,
-} from "./chart-stat-flow";
+} from "~/components/charts/shared/chart-stat-flow";
 import { useRingHover, useRingStable } from "./ring-context";
 
 export interface RingCenterProps {

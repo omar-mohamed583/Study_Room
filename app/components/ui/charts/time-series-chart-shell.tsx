@@ -19,7 +19,7 @@ import {
 import {
   DEFAULT_ANIMATION_EASING,
   DEFAULT_CHART_ENTER_TRANSITION,
-} from "./animation";
+} from "~/components/charts/shared/animation";
 import {
   type BandConfig,
   bandKeysByAxis,
@@ -40,8 +40,8 @@ import {
   type LineConfig,
   type Margin,
 } from "./chart-context";
-import { isGradientDefComponent, isPatternDefComponent } from "./chart-defs";
-import { lazyLabels, shortDateFmt } from "./chart-formatters";
+import { isGradientDefComponent, isPatternDefComponent } from "~/components/charts/shared/chart-defs";
+import { lazyLabels, shortDateFmt } from "~/components/charts/shared/chart-formatters";
 import {
   type ChartPhase,
   type ChartStatus,
@@ -49,11 +49,11 @@ import {
   DEFAULT_Y_DOMAIN_TWEEN_MS,
   isChartInteractionPhase,
 } from "./chart-phase";
-import { ChartRevealClip } from "./chart-reveal-clip";
+import { ChartRevealClip } from "~/components/charts/shared/chart-reveal-clip";
 import {
   decimateTimeSeries,
   maxRenderPointsForWidth,
-} from "./decimate-time-series";
+} from "~/components/charts/shared/decimate-time-series";
 import { filterDataByXDomain } from "./filter-data-by-x-domain";
 import {
   generateChartSkeletonData,
@@ -73,7 +73,7 @@ import {
   computeSeriesBarRevealClipPadding,
   computeSeriesBarWidth,
 } from "./series-bar-layout";
-import { useStaticChartPreview } from "./static-chart-preview-context";
+import { useStaticChartPreview } from "~/components/charts/shared/static-chart-preview-context";
 import { useAnimatedYDomains } from "./use-animated-y-domains";
 import { useChartInteraction } from "./use-chart-interaction";
 import { useChartPhaseOrchestrator } from "./use-chart-phase-orchestrator";

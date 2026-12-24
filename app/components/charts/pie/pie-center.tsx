@@ -6,12 +6,12 @@ import {
   chartCenterContainerClassName,
   chartCenterLabelClassName,
   chartCenterValueClassName,
-} from "./chart-center-typography";
+} from "~/components/charts/shared/chart-center-typography";
 import {
   ChartStatFlow,
   type ChartStatFlowFormat,
   defaultChartStatFlowFormat,
-} from "./chart-stat-flow";
+} from "~/components/charts/shared/chart-stat-flow";
 import { usePieHover, usePieStable } from "./pie-context";
 
 export interface PieCenterProps {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import {
   animate,
   motion,
@@ -13,7 +13,7 @@ import { Cancel01Icon } from "@hugeicons/core-free-icons";
 
 import "./SwipeToast.css";
 
-const EASE_OUT = [0.23, 1, 0.32, 1];
+const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 const FLICK = 0.11;
 const DEAD_ZONE = 3;
 const RESIST_PX = 24;
@@ -210,7 +210,11 @@ export default function SwipeToast({
         velocity: v * 1000,
       });
     }
-    animate(fade, 0, { duration: 0.2, ease: EASE_OUT }).then(() =>
+    animate(fade.get(), 0, {
+      duration: 0.2,
+      ease: EASE_OUT,
+      onUpdate: (value) => fade.set(value),
+    }).then(() =>
       finish("swipe"),
     );
   };
@@ -271,15 +275,16 @@ export default function SwipeToast({
     }
     if (d.moved) {
       animate(
-        y,
+        y.get(),
         0,
         reduce
-          ? { duration: 0.2, ease: EASE_OUT }
+          ? { duration: 0.2, ease: EASE_OUT, onUpdate: (value) => y.set(value) }
           : {
               type: "spring",
               duration: 0.5,
               bounce: settleBounce,
               velocity: v * 1000,
+              onUpdate: (value) => y.set(value),
             },
       );
     }
@@ -306,7 +311,7 @@ export default function SwipeToast({
         "--st-radius": `${radius}px`,
         "--st-slide": `${slideMs}ms`,
         "--st-gap": "10px",
-      }}
+      } as CSSProperties}
     >
       <div className="swipe-toast__gate ">
         <div className="swipe-toast__lift">

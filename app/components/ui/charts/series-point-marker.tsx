@@ -2,7 +2,7 @@
 
 import { MotionGlobalConfig } from "motion/react";
 import { memo, useLayoutEffect, useRef } from "react";
-import { DEFAULT_ANIMATION_EASING } from "./animation";
+import { DEFAULT_ANIMATION_EASING } from "~/components/charts/shared/animation";
 
 export interface SeriesPointMarkerStyle {
   /** Fill color for the inner circle */

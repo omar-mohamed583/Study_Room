@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 import { cn } from "~/lib/utils";
-import { intFmt } from "../chart-formatters";
+import { intFmt } from "~/components/charts/shared/chart-formatters";
 
 export interface TooltipRow {
   color: string;

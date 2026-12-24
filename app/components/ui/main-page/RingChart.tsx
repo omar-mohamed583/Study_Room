@@ -11,9 +11,10 @@ export default function RingChartComp({ subjects }: { subjects: Subject[] }) {
     () =>
       subjects
         .map((subj, ind) => (subj ? getEventsInSubj(subj, ind) : null))
-        ?.filter(
-          (subj) =>
-            subj &&
+        .filter(
+          (subj): subj is { label: string; value: number; maxValue: number; color: string } =>
+            subj != null &&
+            subj !== null &&
             Number.isFinite(subj.value) &&
             Number.isFinite(subj.maxValue),
         ),

@@ -7,15 +7,15 @@ import {
   useTransform,
 } from "motion/react";
 import { memo, useCallback } from "react";
-import { arcPath } from "./arc-path";
+import { arcPath } from "~/components/charts/shared/arc-path";
 import {
   getRingHitRadii,
   ringCssVars,
   useRingHover,
   useRingStable,
 } from "./ring-context";
-import { useEnterComplete } from "./use-enter-complete";
-import { useMountProgress } from "./use-mount-progress";
+import { useEnterComplete } from "~/components/charts/shared/use-enter-complete";
+import { useMountProgress } from "~/components/charts/shared/use-mount-progress";
 
 export type RingLineCap = "round" | "butt";
 

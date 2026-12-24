@@ -8,7 +8,7 @@ import {
   useChartPortalContainer,
   useChartStable,
 } from "./chart-context";
-import { shortDateFmt } from "./chart-formatters";
+import { shortDateFmt } from "~/components/charts/shared/chart-formatters";
 import { DEFAULT_Y_DOMAIN_TWEEN_MS } from "./chart-phase";
 import { LINE_LOADING_PULSE_EASE } from "./line-loading-timing";
 import {

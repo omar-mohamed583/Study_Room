@@ -5,7 +5,6 @@
 @import "@heroui/styles/components/checkbox.css" layer(components);
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@fontsource-variable/geist";
 @import "../styles/untitledui.css";
 @import "../styles/ovio.css";
 
