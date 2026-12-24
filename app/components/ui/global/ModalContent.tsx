@@ -84,7 +84,12 @@ export default function ModalContent({
     );
   }
 
-  return <SessionEditForm session={state as StudySession} onSaved={onClose} />;
+  return (
+    <SessionEditForm
+      session={state as StudySession}
+      onSaved={onClose}
+    />
+  );
 }
 
 function taskInitialValues(task: Task): TaskFormValues {
@@ -103,6 +108,7 @@ function taskInitialValues(task: Task): TaskFormValues {
 }
 
 function examInitialValues(exam: Exam): ExamFormValues {
+  console.table({ exam, subject: exam.subject, type: typeof exam.subject });
   return {
     ...EMPTY_EXAM_FORM,
     title: exam.title ?? "",
@@ -111,7 +117,7 @@ function examInitialValues(exam: Exam): ExamFormValues {
       ? toLocalFormValue(exam.examDate, !exam.calendarAllDay)
       : "",
     calendarAllDay: exam.calendarAllDay ?? false,
-    subjectIds: (exam.subject ?? []).map((subject) => subject.documentId),
+    subjectId: exam?.subject?.documentId,
   };
 }
 
@@ -188,7 +194,9 @@ function SessionEditForm({
     },
     onError: (error) => {
       setFormError(
-        error instanceof Error ? error.message : "Couldn't update this session.",
+        error instanceof Error
+          ? error.message
+          : "Couldn't update this session.",
       );
     },
   });
@@ -207,7 +215,10 @@ function SessionEditForm({
   }
 
   return (
-    <form onSubmit={submit} className="grid gap-4">
+    <form
+      onSubmit={submit}
+      className="grid gap-4"
+    >
       <label className="grid gap-1.5 text-sm text-(--text-secondary)">
         Session type
         <select
@@ -258,10 +269,15 @@ function SessionEditForm({
         />
       </label>
 
-      <p className="text-sm text-(--text-secondary)">Linked event: {eventLabel}</p>
+      <p className="text-sm text-(--text-secondary)">
+        Linked event: {eventLabel}
+      </p>
 
       {formError && (
-        <p role="alert" className="text-sm text-destructive">
+        <p
+          role="alert"
+          className="text-sm text-destructive"
+        >
           {formError}
         </p>
       )}

@@ -359,11 +359,9 @@ function matchesFilters(row: ExamRow, f: Filters): boolean {
   if (f.status === "past" && status !== "past") return false;
 
   if (f.subject !== "all") {
-    const subjects = exam.subject ?? [];
+    const subject = exam.subject ?? {};
     const matches =
-      f.subject === "none"
-        ? subjects.length === 0
-        : subjects.some((subject) => subject.documentId === f.subject);
+      f.subject === "none" ? true : f.subject === subject?.documentId;
     if (!matches) return false;
   }
 
@@ -428,7 +426,7 @@ function ExamTableRow({ row }: { row: ExamRow }) {
   const { exam, date, status, topicsDone, topicsTotal, minutes } = row;
   const showTime = !exam.calendarAllDay;
   const style = STATUS_STYLES[status];
-  const subjects = exam.subject ?? [];
+  const subject = exam.subject ?? {};
   const openEditor = () => openTableRowEditor(setModal, "exam", exam);
 
   return (
@@ -450,14 +448,14 @@ function ExamTableRow({ row }: { row: ExamRow }) {
       </td>
 
       <td className={TD}>
-        {subjects.length ? (
+        {subject.documentId ? (
           <div className="flex flex-wrap gap-x-3 gap-y-1">
-            {subjects.map((subject) => (
+            {
               <SubjectCell
                 key={subject.documentId}
                 subject={subject}
               />
-            ))}
+            }
           </div>
         ) : (
           <EmptyCell />

@@ -9,7 +9,7 @@ export interface Exam {
   description: string;
   calendarAllDay: boolean;
   documentId: string;
-  subject: Subject[];
+  subject: Subject;
   exam_topics: ExamTopicType[];
   study_sessions: StudySession[];
   calendars: CalendarType[];

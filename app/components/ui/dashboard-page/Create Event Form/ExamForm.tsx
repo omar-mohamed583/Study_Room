@@ -11,7 +11,7 @@ export type ExamFormValues = {
   /** "YYYY-MM-DD" when all-day, otherwise local "YYYY-MM-DDTHH:mm". */
   examDate: string;
   calendarAllDay: boolean;
-  subjectIds: string[];
+  subjectId: string | null;
 };
 
 export type ExamFormErrors = Partial<Record<keyof ExamFormValues, string>>;
@@ -21,7 +21,7 @@ export type NewExamPayload = {
   description?: string;
   examDate: string;
   calendarAllDay: boolean;
-  subject: string[];
+  subject: string | null;
 };
 
 export const EMPTY_EXAM_FORM: ExamFormValues = {
@@ -29,7 +29,7 @@ export const EMPTY_EXAM_FORM: ExamFormValues = {
   description: "",
   examDate: "",
   calendarAllDay: false,
-  subjectIds: [],
+  subjectId: null,
 };
 
 export function validateExam(values: ExamFormValues): ExamFormErrors {
@@ -55,12 +55,13 @@ export function validateExam(values: ExamFormValues): ExamFormErrors {
 
 export function toExamPayload(values: ExamFormValues): NewExamPayload {
   const description = values.description.trim();
+  console.warn(values.subjectId ?? "no id")
   return {
     title: values.title.trim(),
     ...(description ? { description } : {}),
     examDate: new Date(toLocalInput(values)).toISOString(),
     calendarAllDay: values.calendarAllDay,
-    subject: values.subjectIds,
+    subject: values.subjectId,
   };
 }
 

@@ -10,6 +10,7 @@ import {
 import { createPortal } from "react-dom";
 import useStudyData from "~/context/studyDataContext";
 import useGlobalContext from "~/context/globalContext";
+import { Trash } from "lucide-react";
 
 type EventType = "task" | "subject" | "exam";
 type Filter = EventType | "";
@@ -155,9 +156,9 @@ export default function SearchBar() {
                 positionArea: "bottom",
               } as CSSProperties
             }
-            className={`font-['Nunito'] fixed z-1000 w-54 my-1.5  rounded-lg border border-border bg-popover text-popover-foreground origin-top ${open ? "opacity-100 scale-100 pointer-events-auto" : "opacity-0 scale-85 pointer-events-none"} transition-[opacity,scale,pointer-events] duration-200 overflow-hidden`}
+            className={`font-['Nunito'] fixed z-1000 w-54 my-1.5 rounded-[8px] border border-border bg-popover text-popover-foreground origin-top ${open ? "opacity-100 scale-100 pointer-events-auto" : "opacity-0 scale-85 pointer-events-none"} transition-[opacity,scale,pointer-events] duration-200 overflow-hidden`}
           >
-            <header className="grid gap-2 border-b pb-2 border-b-zinc-500/80 p-2.75">
+            <div className="grid gap-2 border-b pb-2 border-b-zinc-500/80 p-2.75">
               <div className="flex gap-1.5">
                 <input
                   type="text"
@@ -208,9 +209,9 @@ export default function SearchBar() {
                   ))}
                 </div>
               )}
-            </header>
+            </div>
 
-            <main className="**:font-['Nunito'] grid gap-3 p-2.75 max-h-35 overflow-y-auto [scrollbar-width:thin]">
+            <div className="**:font-['Nunito'] grid gap-3 p-2.75 max-h-35 overflow-y-auto [scrollbar-width:thin]">
               {groups.length === 0 ? (
                 <span className="text-[13px] text-(--text-secondary)">
                   No events found
@@ -226,14 +227,15 @@ export default function SearchBar() {
                   />
                 ))
               )}
-            </main>
+            </div>
             <footer className="border-t border-t-zinc-500/80 p-2.75">
               <button
-                className="rounded-lg border border-red-500 w-full p-1.75 text-red-500 text-sm leading-[normal] disabled:opacity-40 disabled:hover:bg-transparent hover:bg-red-500/15 transition-colors duration-200"
+                className="rounded-md flex items-center border border-red-500 w-full p-1.75 text-red-500 text-sm leading-[normal] disabled:opacity-60 disabled:hover:bg-transparent hover:bg-red-500 cursor-pointer not-disabled:hover:text-white gap-1.5 justify-center font-medium transition-colors duration-200"
                 disabled={!eventId}
                 onClick={() => setValue({ eventId: "", name: "", type: null })}
               >
-                Remove event
+                Detach
+                <Trash size={14}/>
               </button>
             </footer>
           </div>,

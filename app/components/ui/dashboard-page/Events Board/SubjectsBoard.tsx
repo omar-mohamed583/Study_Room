@@ -224,23 +224,21 @@ function subjectIdsForSession(
   session: SessionLike,
   tasksById: Map<string, Task>,
   examsById: Map<string, Exam>,
-): string[] {
-  if (session.subject?.documentId) return [session.subject.documentId];
+): string {
+  if (session.subject?.documentId) return session.subject.documentId;
 
   const taskId = session.task?.documentId;
   if (taskId) {
     const subjectId = tasksById.get(taskId)?.subject?.documentId;
-    return subjectId ? [subjectId] : [];
+    return subjectId ? subjectId : "";
   }
 
   const examId = session.exam?.documentId;
   if (examId) {
-    return (examsById.get(examId)?.subject ?? []).map(
-      (subject) => subject.documentId,
-    );
+    return (examsById?.get(examId)?.subject)?.documentId ?? "";
   }
 
-  return [];
+  return "";
 }
 
 /** Every stat for every subject, from one pass over each list. */
@@ -266,7 +264,7 @@ function buildRows(
   for (const exam of exams) {
     if (getExamStatus(exam) === "past") continue;
     const date = parseDate(exam.examDate);
-    for (const subject of exam.subject ?? []) {
+    for (const subject of subjects) {
       const stat = stats.get(subject.documentId);
       if (!stat) continue;
       stat.upcomingExams++;

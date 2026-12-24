@@ -67,7 +67,7 @@ export default function DeadlineItem({ deadline }: { deadline: Deadline }) {
   return (
     <Link
       to={href}
-      className="group flex items-center gap-3 px-4 py-3.5 transition-colors duration-300 hover:bg-(--stripping-color)/40 focus-visible:bg-(--stripping-color)/40 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--accent-100) sm:gap-4 sm:px-5 rounded-xl"
+      className="group flex items-center gap-3 px-4 py-3.5 transition-colors duration-300 hover:bg-(--stripping-color)/60 focus-visible:bg-(--stripping-color)/40 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--accent-100) sm:gap-4 sm:px-5 rounded-xl"
     >
       {/* priority SVG */}
       <div
